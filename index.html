@@ -1,0 +1,3711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D0F14">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FitCore — Plan 30 Jours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0F14;
+    --surface: #13161E;
+    --surface2: #1A1E2A;
+    --border: #252A38;
+    --cyan: #00E5FF;
+    --cyan-dim: rgba(0,229,255,0.12);
+    --red: #FF4D4D;
+    --red-dim: rgba(255,77,77,0.12);
+    --green: #39D98A;
+    --green-dim: rgba(57,217,138,0.12);
+    --orange: #FF8A00;
+    --orange-dim: rgba(255,138,0,0.12);
+    --purple: #A855F7;
+    --purple-dim: rgba(168,85,247,0.12);
+    --text: #F0F2F8;
+    --text-muted: #6B7280;
+    --text-dim: #9CA3AF;
+    --bebas: 'Bebas Neue', sans-serif;
+    --inter: 'Inter', sans-serif;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: #0D0F14 !important;
+    background-color: #0D0F14 !important;
+  }
+
+  body {
+    background: #0D0F14 !important;
+    background-color: #0D0F14 !important;
+    color: var(--text);
+    font-family: var(--inter);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ── APP SHELL ── */
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(180deg, #0D0F14 0%, rgba(13,15,20,0) 100%);
+    padding: 20px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .logo-text {
+    font-family: var(--bebas);
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .stats-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stats-pill span { color: var(--cyan); font-weight: 700; }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: rgba(19,22,30,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 200;
+  }
+
+  .nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 6px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-family: var(--inter);
+    font-size: 10px;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-btn.active { color: var(--cyan); }
+  .nav-btn svg { width: 22px; height: 22px; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 0 20px 20px; }
+  .page.active { display: block; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: var(--bebas);
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 4px;
+    margin-top: 20px;
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* ── DASHBOARD ── */
+  .profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-ring-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .progress-ring-wrap svg { transform: rotate(-90deg); }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--bebas);
+  }
+
+  .ring-val { font-size: 22px; color: var(--cyan); line-height: 1; }
+  .ring-lbl { font-size: 8px; color: var(--text-muted); letter-spacing: 1px; }
+
+  .profile-info h2 {
+    font-family: var(--bebas);
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .profile-info p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .target-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .target-chip {
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--cyan);
+    font-weight: 600;
+  }
+
+  .target-chip.red {
+    background: var(--red-dim);
+    border-color: rgba(255,77,77,0.2);
+    color: var(--red);
+  }
+
+  /* Metrics grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .metric-card .icon {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .metric-card .val {
+    font-family: var(--bebas);
+    font-size: 28px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .metric-card .lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .metric-card .sub {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .cyan { color: var(--cyan); }
+  .red { color: var(--red); }
+  .green { color: var(--green); }
+  .orange { color: var(--orange); }
+  .purple { color: var(--purple); }
+
+  /* Today card */
+  .today-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .today-header {
+    background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(0,229,255,0.03));
+    border-bottom: 1px solid var(--border);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .today-header h3 {
+    font-family: var(--bebas);
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--cyan);
+  }
+
+  .day-badge {
+    background: var(--cyan);
+    color: var(--bg);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .today-sessions {
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .session-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .session-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    min-width: 44px;
+  }
+
+  .session-icon {
+    font-size: 18px;
+    width: 32px;
+    text-align: center;
+  }
+
+  .session-info { flex: 1; }
+
+  .session-info .name {
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .session-info .details {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .session-duration {
+    font-family: var(--bebas);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+
+  /* Week selector */
+  .week-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+
+  .week-tab {
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--inter);
+  }
+
+  .week-tab.active {
+    background: var(--cyan);
+    color: var(--bg);
+    border-color: var(--cyan);
+  }
+
+  /* Day card */
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .day-card-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-card-header h4 {
+    font-family: var(--bebas);
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .day-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 4px;
+  }
+
+  .tag-muscu { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(0,229,255,0.2); }
+  .tag-hiit { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,77,77,0.2); }
+  .tag-cardio { background: var(--green-dim); color: var(--green); border: 1px solid rgba(57,217,138,0.2); }
+  .tag-velo { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(255,138,0,0.2); }
+  .tag-repos { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(168,85,247,0.2); }
+  .tag-basket { background: rgba(255,180,0,0.12); color: #FFB400; border: 1px solid rgba(255,180,0,0.25); }
+
+  .day-card-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  .day-card-body.open { display: block; }
+
+  .seance-block {
+    margin-bottom: 16px;
+  }
+
+  .seance-block:last-child { margin-bottom: 0; }
+
+  .seance-block h5 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seance-block h5::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .exercise-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .exercise-item {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .exercise-item .ex-name {
+    font-size: 13px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .exercise-item .ex-detail {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .ex-sets {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-family: var(--bebas);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    min-width: 50px;
+    flex-shrink: 0;
+  }
+
+  .note-box {
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 11px;
+    color: var(--cyan);
+    margin-top: 12px;
+  }
+
+  .note-box.red {
+    background: var(--red-dim);
+    border-color: rgba(255,77,77,0.15);
+    color: #FF8080;
+  }
+
+  /* ── NUTRITION ── */
+  .macro-overview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .macro-title {
+    font-family: var(--bebas);
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kcal-big {
+    font-family: var(--bebas);
+    font-size: 52px;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--cyan);
+  }
+
+  .kcal-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .macro-bars { display: flex; flex-direction: column; gap: 10px; }
+
+  .macro-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .macro-bar-label {
+    width: 80px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .macro-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .macro-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  .macro-bar-val {
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 55px;
+    text-align: right;
+  }
+
+  /* Food search */
+  .search-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .food-input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: var(--inter);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .food-input:focus { border-color: var(--cyan); }
+  .food-input::placeholder { color: var(--text-muted); }
+
+  .qty-input {
+    width: 70px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 10px;
+    color: var(--text);
+    font-family: var(--inter);
+    font-size: 14px;
+    outline: none;
+    text-align: center;
+  }
+
+  .qty-input:focus { border-color: var(--cyan); }
+
+  .btn {
+    background: var(--cyan);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-family: var(--inter);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn:hover { opacity: 0.85; }
+  .btn.red { background: var(--red); }
+
+  .food-suggestions {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 14px;
+    display: none;
+  }
+
+  .food-suggestions.show { display: block; }
+
+  .suggestion-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+
+  .suggestion-item:last-child { border-bottom: none; }
+  .suggestion-item:hover { background: var(--surface2); }
+
+  .suggestion-kcal {
+    font-size: 11px;
+    color: var(--cyan);
+    font-weight: 600;
+  }
+
+  /* Meal log */
+  .meal-sections { display: flex; flex-direction: column; gap: 12px; }
+
+  .meal-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .meal-section-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meal-section-header h4 {
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meal-kcal-total {
+    font-family: var(--bebas);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--cyan);
+  }
+
+  .meal-items { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+
+  .meal-item {
+    padding: 8px 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    background: var(--surface2);
+  }
+
+  .meal-item-name { font-weight: 500; flex: 1; }
+  .meal-item-macros { color: var(--text-muted); font-size: 11px; }
+
+  .delete-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 4px;
+    margin-left: 8px;
+    transition: color 0.2s;
+  }
+  .delete-btn:hover { color: var(--red); }
+
+  .add-to-meal-btns {
+    display: flex;
+    gap: 6px;
+    padding: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meal-add-btn {
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--inter);
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .meal-add-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  /* Tips */
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .tip-icon { font-size: 24px; flex-shrink: 0; }
+
+  .tip-content h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .tip-content p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Progress tracker */
+  .progress-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .progress-day-dot {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .progress-day-dot.done {
+    background: var(--green-dim);
+    border-color: rgba(57,217,138,0.3);
+    color: var(--green);
+  }
+
+  .progress-day-dot.today {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .weight-log {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .weight-log h3 {
+    font-family: var(--bebas);
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .weight-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .weight-display {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .weight-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--surface2);
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .weight-val {
+    font-family: var(--bebas);
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .weight-delta {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+  }
+
+  .full-program-note {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .chevron {
+    transition: transform 0.3s;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .chevron.open { transform: rotate(180deg); }
+
+  .active-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* ── BASKETBALL ── */
+
+  .bball-hero {
+    background: linear-gradient(135deg, rgba(255,180,0,0.15) 0%, rgba(255,180,0,0.03) 100%);
+    border: 1px solid rgba(255,180,0,0.25);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bball-hero::before {
+    content: '🏀';
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    font-size: 80px;
+    opacity: 0.08;
+    transform: rotate(15deg);
+  }
+
+  .bball-hero h2 {
+    font-family: var(--bebas);
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #FFB400;
+    margin-bottom: 4px;
+  }
+
+  .bball-hero p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .bball-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .bball-stat {
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .bball-stat .sv { font-family: var(--bebas); font-size: 20px; color: #FFB400; }
+  .bball-stat .sl { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+  .bball-session-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .bball-session-header {
+    background: linear-gradient(135deg, rgba(255,180,0,0.1), transparent);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .bball-session-num {
+    background: #FFB400;
+    color: #0D0F14;
+    font-family: var(--bebas);
+    font-size: 18px;
+    letter-spacing: 1px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bball-session-info { flex: 1; }
+  .bball-session-info h3 { font-family: var(--bebas); font-size: 17px; letter-spacing: 1px; color: #FFB400; }
+  .bball-session-info p { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .bball-session-body {
+    display: none;
+    padding: 14px 16px;
+  }
+
+  .bball-session-body.open { display: block; }
+
+  .drill-block {
+    margin-bottom: 14px;
+  }
+
+  .drill-block:last-child { margin-bottom: 0; }
+
+  .drill-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #FFB400;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .drill-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,180,0,0.2);
+  }
+
+  .drill-item {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .drill-item-info { flex: 1; }
+  .drill-item-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .drill-item-detail { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+
+  .drill-badge {
+    background: rgba(255,180,0,0.15);
+    border: 1px solid rgba(255,180,0,0.25);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-family: var(--bebas);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: #FFB400;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .bball-note {
+    background: rgba(255,180,0,0.08);
+    border: 1px solid rgba(255,180,0,0.2);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 11px;
+    color: #FFB400;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* Add session form */
+  .add-session-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .add-session-form h3 {
+    font-family: var(--bebas);
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: #FFB400;
+    margin-bottom: 14px;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .form-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .form-group { flex: 1; min-width: 120px; }
+
+  .form-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: var(--inter);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: #FFB400; }
+  .form-input::placeholder { color: var(--text-muted); }
+
+  .form-select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: var(--inter);
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .form-select:focus { border-color: #FFB400; }
+
+  .btn-gold {
+    background: #FFB400;
+    color: #0D0F14;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    font-family: var(--inter);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 4px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-gold:hover { opacity: 0.85; }
+
+  .custom-session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .custom-session-item {
+    background: var(--surface);
+    border: 1px solid rgba(255,180,0,0.2);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .custom-session-item .cs-icon { font-size: 22px; flex-shrink: 0; }
+  .custom-session-item .cs-info { flex: 1; }
+  .custom-session-item .cs-name { font-size: 13px; font-weight: 700; color: #FFB400; }
+  .custom-session-item .cs-detail { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .custom-session-item .cs-dur { font-family: var(--bebas); font-size: 18px; color: var(--text-muted); }
+
+  .kcal-badge {
+    background: var(--red-dim);
+    border: 1px solid rgba(255,77,77,0.2);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="app-logo">
+        <svg class="logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="38" height="38" rx="10" fill="#13161E"/>
+          <rect x="1" y="1" width="36" height="36" rx="9" stroke="#00E5FF" stroke-width="1.5" fill="none"/>
+          <!-- Barbell -->
+          <rect x="5" y="17" width="28" height="4" rx="2" fill="#00E5FF" opacity="0.15"/>
+          <rect x="14" y="17" width="10" height="4" rx="2" fill="#00E5FF"/>
+          <rect x="5" y="15" width="5" height="8" rx="2" fill="#00E5FF"/>
+          <rect x="28" y="15" width="5" height="8" rx="2" fill="#00E5FF"/>
+          <rect x="7" y="13" width="2" height="12" rx="1" fill="#00E5FF" opacity="0.6"/>
+          <rect x="29" y="13" width="2" height="12" rx="1" fill="#00E5FF" opacity="0.6"/>
+        </svg>
+        <div>
+          <div class="logo-text">FITCORE</div>
+          <div class="logo-sub">Plan 30 Jours</div>
+        </div>
+      </div>
+      <div class="stats-pill">
+        Jour <span id="current-day-num">1</span>/30
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: DASHBOARD -->
+  <div class="page active" id="page-home">
+    <div class="section-title">TABLEAU DE BORD</div>
+    <div class="section-sub">Bienvenue Lorenzo • <span class="active-dot"></span> Programme actif</div>
+
+    <div class="profile-card">
+      <div class="progress-ring-wrap">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="32" fill="none" stroke="#252A38" stroke-width="7"/>
+          <circle id="ring-progress" cx="40" cy="40" r="32" fill="none" stroke="#00E5FF" stroke-width="7"
+            stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="199"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-val" id="ring-pct">0%</div>
+          <div class="ring-lbl">FAIT</div>
+        </div>
+      </div>
+      <div class="profile-info">
+        <h2>LORENZO</h2>
+        <p>20 ans • 1m70 • Basic-Fit</p>
+        <div class="target-row">
+          <div class="target-chip">90 kg → 80 kg</div>
+          <div class="target-chip red">–10 kg</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="icon">🔥</div>
+        <div class="val cyan" id="dash-kcal">2 350</div>
+        <div class="lbl">kcal/jour cible</div>
+        <div class="sub">Déficit ~400 kcal</div>
+      </div>
+      <div class="metric-card">
+        <div class="icon">💪</div>
+        <div class="val cyan">2</div>
+        <div class="lbl">Séances/jour</div>
+        <div class="sub">Matin + Soir</div>
+      </div>
+      <div class="metric-card">
+        <div class="icon">⚖️</div>
+        <div class="val orange" id="current-weight">90.0</div>
+        <div class="lbl">Poids actuel (kg)</div>
+        <div class="sub">Objectif : 80 kg</div>
+      </div>
+      <div class="metric-card">
+        <div class="icon">📅</div>
+        <div class="val green" id="done-days">0</div>
+        <div class="lbl">Jours complétés</div>
+        <div class="sub">Sur 30 jours</div>
+      </div>
+    </div>
+
+    <!-- TODAY -->
+    <div class="today-card" id="today-card"></div>
+
+    <!-- QUICK TIPS -->
+    <div class="section-title" style="font-size:22px">RÈGLES DU PLAN</div>
+    <div class="section-sub">Respecte ces principes tous les jours</div>
+
+    <div class="tip-card">
+      <div class="tip-icon">💧</div>
+      <div class="tip-content">
+        <h4>Hydratation</h4>
+        <p>2.5 à 3L d'eau/jour minimum. Un verre dès le réveil. Eau pendant les séances.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">😴</div>
+      <div class="tip-content">
+        <h4>Sommeil</h4>
+        <p>7–9h par nuit. C'est là que les muscles se construisent. Sans récup = sans résultats.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🥩</div>
+      <div class="tip-content">
+        <h4>Protéines</h4>
+        <p>1.8 à 2.2g par kg de poids corporel. Priorité absolue à chaque repas pour conserver la masse musculaire.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏱️</div>
+      <div class="tip-content">
+        <h4>Timing repas</h4>
+        <p>Repas 1h30 avant la séance matin. Post-séance soir : protéines + glucides complexes dans les 45 min.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: PROGRAMME -->
+  <div class="page" id="page-programme">
+    <div class="section-title">PROGRAMME</div>
+    <div class="section-sub">4 Semaines • 2 séances/jour • Basic-Fit</div>
+
+    <div class="full-program-note">
+      🏋️ <strong>Basic-Fit :</strong> Appareils guidés, câbles, haltères, barres, tapis de course, vélos. Chaque séance muscu est pensée avec ce matériel. Tape sur un jour pour voir le détail complet matin + soir.
+    </div>
+
+    <div class="week-tabs">
+      <div class="week-tab active" onclick="showWeek(1, this)">Semaine 1</div>
+      <div class="week-tab" onclick="showWeek(2, this)">Semaine 2</div>
+      <div class="week-tab" onclick="showWeek(3, this)">Semaine 3</div>
+      <div class="week-tab" onclick="showWeek(4, this)">Semaine 4</div>
+    </div>
+
+    <div id="week-content"></div>
+  </div>
+
+  <!-- PAGE: NUTRITION -->
+  <div class="page" id="page-nutrition">
+    <div class="section-title">NUTRITION</div>
+    <div class="section-sub">Cible journalière pour -10 kg en 4 semaines</div>
+
+    <div class="macro-overview">
+      <div class="macro-title">
+        Aujourd'hui
+        <span style="font-size:12px; color:var(--text-muted); font-family:var(--inter); font-weight:500">2350 kcal cible</span>
+      </div>
+      <div class="kcal-big" id="total-kcal">0</div>
+      <div class="kcal-label">kcal consommées • reste : <span id="remaining-kcal" style="color:var(--green)">2350</span> kcal</div>
+
+      <div class="macro-bars">
+        <div class="macro-bar-row">
+          <div class="macro-bar-label" style="color:var(--cyan)">Protéines</div>
+          <div class="macro-bar-track">
+            <div class="macro-bar-fill" id="bar-p" style="background:var(--cyan); width:0%"></div>
+          </div>
+          <div class="macro-bar-val cyan" id="val-p">0 / 180g</div>
+        </div>
+        <div class="macro-bar-row">
+          <div class="macro-bar-label" style="color:var(--orange)">Glucides</div>
+          <div class="macro-bar-track">
+            <div class="macro-bar-fill" id="bar-g" style="background:var(--orange); width:0%"></div>
+          </div>
+          <div class="macro-bar-val orange" id="val-g">0 / 230g</div>
+        </div>
+        <div class="macro-bar-row">
+          <div class="macro-bar-label" style="color:var(--purple)">Lipides</div>
+          <div class="macro-bar-track">
+            <div class="macro-bar-fill" id="bar-l" style="background:var(--purple); width:0%"></div>
+          </div>
+          <div class="macro-bar-val purple" id="val-l">0 / 65g</div>
+        </div>
+        <div class="macro-bar-row">
+          <div class="macro-bar-label" style="color:var(--red)">Fibres</div>
+          <div class="macro-bar-track">
+            <div class="macro-bar-fill" id="bar-f" style="background:var(--red); width:0%"></div>
+          </div>
+          <div class="macro-bar-val red" id="val-f">0 / 35g</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOD SEARCH -->
+    <div class="section-title" style="font-size:22px; margin-top:8px">AJOUTER UN ALIMENT</div>
+    <div class="section-sub">Cherche un aliment et sélectionne la quantité</div>
+
+    <div class="search-group">
+      <input class="food-input" id="food-search" type="text" placeholder="Ex: poulet, riz, banane..." oninput="searchFood(this.value)">
+      <input class="qty-input" id="food-qty" type="number" value="100" min="1" max="2000">
+      <div style="font-size:11px; color:var(--text-muted); display:flex; align-items:center">g</div>
+    </div>
+
+    <div class="food-suggestions" id="food-suggestions"></div>
+
+    <div style="margin-bottom:8px; font-size:11px; color:var(--text-muted)">Ajouter à :</div>
+    <div style="display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap">
+      <button class="meal-add-btn" onclick="pendingMeal='petit-dejeuner'">☀️ Petit-déj</button>
+      <button class="meal-add-btn" onclick="pendingMeal='collation-matin'">🍌 Collation matin</button>
+      <button class="meal-add-btn" onclick="pendingMeal='dejeuner'">🍽️ Déjeuner</button>
+      <button class="meal-add-btn" onclick="pendingMeal='collation-soir'">🥤 Collation soir</button>
+      <button class="meal-add-btn" onclick="pendingMeal='diner'">🌙 Dîner</button>
+    </div>
+
+    <div id="selected-food-preview" style="display:none; background:var(--surface); border:1px solid var(--cyan); border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:12px; font-size:12px;">
+      <div style="font-weight:700; margin-bottom:6px" id="preview-name"></div>
+      <div style="color:var(--text-muted)" id="preview-details"></div>
+      <button class="btn" style="margin-top:10px; width:100%" onclick="addFoodToLog()">+ Ajouter au repas sélectionné</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- MEAL LOG -->
+    <div class="section-title" style="font-size:22px">JOURNAL DU JOUR</div>
+    <div class="meal-sections" id="meal-log"></div>
+
+    <div class="divider"></div>
+
+    <!-- NUTRITION TIPS -->
+    <div class="section-title" style="font-size:22px">PLAN NUTRITIONNEL TYPE</div>
+    <div class="section-sub">Exemple de journée optimale (2350 kcal)</div>
+
+    <div class="tip-card">
+      <div class="tip-icon">☀️</div>
+      <div class="tip-content">
+        <h4>Petit-déjeuner (7h) — ~550 kcal</h4>
+        <p>4 blancs d'œufs + 2 œufs entiers • 80g flocons d'avoine + lait écrémé • 1 banane • Café sans sucre</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🍌</div>
+      <div class="tip-content">
+        <h4>Collation matin (10h) — ~200 kcal</h4>
+        <p>1 shaker whey protéine (25g protéines) + 200ml lait écrémé • Ou fromage blanc 0% + fruits rouges</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🍽️</div>
+      <div class="tip-content">
+        <h4>Déjeuner (13h) — ~700 kcal</h4>
+        <p>200g poulet grillé / thon / saumon • 150g riz basmati / patate douce • 200g légumes vapeur • Huile olive (1 c.s.)</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🥤</div>
+      <div class="tip-content">
+        <h4>Collation post-entraînement soir — ~300 kcal</h4>
+        <p>Shaker whey + 40g flocons d'avoine • Ou 2 tranches pain complet + fromage blanc 0%</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌙</div>
+      <div class="tip-content">
+        <h4>Dîner (19h30) — ~600 kcal</h4>
+        <p>150g bœuf haché 5% ou poisson blanc • Grande salade verte (vinaigrette légère) • 80g lentilles ou pois chiches • Yaourt grec 0%</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: SUIVI -->
+  <div class="page" id="page-suivi">
+    <div class="section-title">SUIVI PROGRÈS</div>
+    <div class="section-sub">30 jours de transformation</div>
+
+    <!-- Weight log -->
+    <div class="weight-log">
+      <h3>📊 COURBE DE POIDS</h3>
+      <div class="weight-input-row">
+        <input class="food-input" id="weight-input" type="number" step="0.1" min="50" max="200" placeholder="Poids kg" style="flex:1">
+        <button class="btn" onclick="logWeight()">Enregistrer</button>
+      </div>
+      <div class="weight-display" id="weight-display"></div>
+    </div>
+
+    <!-- 30 day grid -->
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:16px;">
+      <div style="font-family:var(--bebas); font-size:20px; letter-spacing:1px; margin-bottom:4px">CALENDRIER 30 JOURS</div>
+      <div style="font-size:11px; color:var(--text-muted); margin-bottom:14px">Tape un jour pour le marquer comme complété</div>
+      <div class="progress-week-grid" id="calendar-grid"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="icon">📉</div>
+        <div class="val red" id="weight-lost">0.0</div>
+        <div class="lbl">kg perdus</div>
+        <div class="sub">Objectif : 10 kg</div>
+      </div>
+      <div class="metric-card">
+        <div class="icon">✅</div>
+        <div class="val green" id="sessions-done">0</div>
+        <div class="lbl">Séances faites</div>
+        <div class="sub">Sur 60 prévues</div>
+      </div>
+    </div>
+
+    <!-- Projections -->
+    <div class="full-program-note">
+      📈 <strong>Projection scientifique :</strong> Avec un déficit de ~400–500 kcal/jour + 2 séances/jour, tu peux perdre <strong>0.5 à 1 kg/semaine</strong> tout en préservant (voire augmentant) la masse musculaire grâce aux séances de force. Résultat réaliste sur 4 semaines : <span style="color:var(--green)">–4 à –6 kg de masse grasse nette</span>.
+    </div>
+  </div><!-- /page-suivi -->
+
+  <!-- PAGE: BASKETBALL -->
+  <div class="page" id="page-basket">
+    <div class="section-title">🏀 BASKETBALL</div>
+    <div class="section-sub">Séances techniques + physique spécifique basket</div>
+
+    <!-- HERO -->
+    <div class="bball-hero">
+      <h2>ENTRAÎNEMENTS BASKET</h2>
+      <p>14 ans d'expérience compétitive. Ces séances sont pensées pour compléter ton programme physique — travail technique, cardio basket, explosivité et lecture du jeu.</p>
+      <div class="bball-stats">
+        <div class="bball-stat">
+          <div class="sv" id="bb-sessions-count">0</div>
+          <div class="sl">Séances ajoutées</div>
+        </div>
+        <div class="bball-stat">
+          <div class="sv" id="bb-total-min">0</div>
+          <div class="sl">Minutes jouées</div>
+        </div>
+        <div class="bball-stat">
+          <div class="sv" id="bb-total-kcal">0</div>
+          <div class="sl">kcal brûlées (est.)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD SESSION -->
+    <div class="add-session-form">
+      <h3>+ AJOUTER UNE SÉANCE</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Type de séance</label>
+          <select class="form-select" id="bb-type">
+            <option value="entrainement">🏋️ Entraînement club</option>
+            <option value="match">🏆 Match / Compétition</option>
+            <option value="shoot">🎯 Travail de tir</option>
+            <option value="dribble">🔄 Dribble / Handles</option>
+            <option value="physique">⚡ Physique spécifique</option>
+            <option value="1v1">👊 1v1 / 2v2 / 3v3</option>
+            <option value="libre">🏀 Jeu libre / Pick-up</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Durée (min)</label>
+          <input class="form-input" type="number" id="bb-duration" value="90" min="10" max="300" placeholder="90">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Intensité</label>
+          <select class="form-select" id="bb-intensity">
+            <option value="faible">🟢 Faible — Technique pure</option>
+            <option value="modere" selected>🟡 Modérée — Entraînement normal</option>
+            <option value="elevee">🟠 Élevée — Match / Circuit</option>
+            <option value="max">🔴 Maximale — Compétition / Playoff</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date / Note</label>
+          <input class="form-input" type="text" id="bb-note" placeholder="Ex: mardi soir ASA...">
+        </div>
+      </div>
+
+      <button class="btn-gold" onclick="addBballSession()">🏀 ENREGISTRER LA SÉANCE</button>
+    </div>
+
+    <!-- MES SEANCES -->
+    <div class="section-title" style="font-size:22px">MES SÉANCES</div>
+    <div class="section-sub">Toutes tes séances basket ajoutées</div>
+    <div class="custom-session-list" id="bb-session-list">
+      <div style="font-size:12px; color:var(--text-muted); padding:12px; text-align:center">Aucune séance enregistrée.<br>Ajoute ta première séance ci-dessus.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SÉANCES PRÉDÉFINIES -->
+    <div class="section-title" style="font-size:22px">SÉANCES GUIDÉES</div>
+    <div class="section-sub">Plans de travail détaillés pour progresser sur le terrain</div>
+
+    <!-- SESSION 1 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">1</div>
+        <div class="bball-session-info">
+          <h3>🎯 TRAVAIL DE TIR</h3>
+          <p>Mid-range • 3pts • Catch & shoot • Pull-up • 75 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">☀️ ÉCHAUFFEMENT</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Layups alternés</div>
+              <div class="drill-item-detail">2 mains en alternance • Focus sur la coordination</div>
+            </div>
+            <div class="drill-badge">5 min</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Mikan drill</div>
+              <div class="drill-item-detail">Layup droit + layup revers en continu sous le panier</div>
+            </div>
+            <div class="drill-badge">3×1 min</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🎯 MID-RANGE</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Tir en coin (mid 45°)</div>
+              <div class="drill-item-detail">5 tirs par spot × 4 spots (coin droit, gauche, baseline, haut de la raquette)</div>
+            </div>
+            <div class="drill-badge">20 tirs</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Pull-up jumper</div>
+              <div class="drill-item-detail">Dribble en pénétration → arrêt 1 temps → tir • Travailler des 2 côtés</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Fadeaway</div>
+              <div class="drill-item-detail">Post bas → pivot → tir en recul • 5 reps par côté</div>
+            </div>
+            <div class="drill-badge">2×10</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🔴 3 POINTS</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Catch & shoot stationnaire</div>
+              <div class="drill-item-detail">5 spots à 3pts • 5 tirs par spot • Focus mécanique (jambes → bras → release)</div>
+            </div>
+            <div class="drill-badge">25 tirs</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Tir en mouvement</div>
+              <div class="drill-item-detail">Déplacement latéral → catch → shoot sans hésitation</div>
+            </div>
+            <div class="drill-badge">3×8</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Challenge : 5 de suite à 3pts</div>
+              <div class="drill-item-detail">Compte les séries consécutives réussies. Note ton record.</div>
+            </div>
+            <div class="drill-badge">Max</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🏁 FINISHER COMPÉTITIF</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">21 • Jeu individuel</div>
+              <div class="drill-item-detail">Tir ligne de LF (2pts) → récup → 1 tir rebond (1pt). Premier à 21.</div>
+            </div>
+            <div class="drill-badge">10 min</div>
+          </div>
+        </div>
+
+        <div class="bball-note">🎯 Objectif : 150–200 tirs dans la séance. Qualité > quantité. Regarde toujours le cercle, pas le ballon. Note ton % de réussite à 3pts.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 2 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">2</div>
+        <div class="bball-session-info">
+          <h3>🔄 DRIBBLE & HANDLES</h3>
+          <p>Ball handling • Crossover • Isolation • 60 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">🔥 STATIONNAIRE</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Dribble bas double main</div>
+              <div class="drill-item-detail">Alternance rapide main droite / gauche. Yeux levés.</div>
+            </div>
+            <div class="drill-badge">3×30s</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Crossover / Between legs / Behind back</div>
+              <div class="drill-item-detail">Enchaîne les 3 gestes en continu • Vitesse max</div>
+            </div>
+            <div class="drill-badge">4×45s</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Spider dribble</div>
+              <div class="drill-item-detail">4 rebonds autour du ballon au sol • coordination et agilité mains</div>
+            </div>
+            <div class="drill-badge">3×30s</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🚀 EN DÉPLACEMENT</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Full court dribble vitesse</div>
+              <div class="drill-item-detail">Aller main droite / Retour main gauche • Dribble haut vitesse</div>
+            </div>
+            <div class="drill-badge">5×</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Changement de rythme</div>
+              <div class="drill-item-detail">Lent → explosion → lent. Simuler un defender imaginaire. Cône ou ligne comme pivot</div>
+            </div>
+            <div class="drill-badge">4×</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Euro step + Floater</div>
+              <div class="drill-item-detail">Pénétration → 2 pas décalés → finition en floater</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">👊 ISOLATION MOVES</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Hesi + Drive</div>
+              <div class="drill-item-detail">Fausse hésitation → accélération balle basse</div>
+            </div>
+            <div class="drill-badge">3×8/c</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Step back 3pts</div>
+              <div class="drill-item-detail">Dribble vers le defender → step back → tir à 3pts</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+        </div>
+
+        <div class="bball-note">🔄 Handles = la différence entre un joueur qui subit et un joueur qui crée. Travaille à 70% vitesse pour la précision, puis 100% pour l'automatisme.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 3 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">3</div>
+        <div class="bball-session-info">
+          <h3>⚡ PHYSIQUE SPÉCIFIQUE BASKET</h3>
+          <p>Explosivité • Vitesse de démarrage • Agilité • 50 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">🔥 ACTIVATION</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Defensive slides</div>
+              <div class="drill-item-detail">Position basse • Déplacements latéraux rapides sur la largeur du terrain</div>
+            </div>
+            <div class="drill-badge">5×</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Close-out</div>
+              <div class="drill-item-detail">Partir du milieu → sprint en close-out → main haute → recul</div>
+            </div>
+            <div class="drill-badge">3×8</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">💥 EXPLOSIVITÉ</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Box jump bas panier</div>
+              <div class="drill-item-detail">Sauts enchaînés sur step / banc • Descente contrôlée</div>
+            </div>
+            <div class="drill-badge">5×8</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Depth jump + touche panier</div>
+              <div class="drill-item-detail">Descende step → réception → explosion maximale vers le panier</div>
+            </div>
+            <div class="drill-badge">4×6</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Sprint 3/4 court + arrêt brusque</div>
+              <div class="drill-item-detail">Simule une contre-attaque avortée. Freine en 2 temps.</div>
+            </div>
+            <div class="drill-badge">6×</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🏃 CARDIO BASKET</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Suicide runs (lignes)</div>
+              <div class="drill-item-detail">LF → milieu → LF opposée → fond. Le classique de tous les entraînements pro.</div>
+            </div>
+            <div class="drill-badge">5× récup 60s</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">3/4 court sprint + layup</div>
+              <div class="drill-item-detail">Sprint complet → finition en vitesse → marche retour</div>
+            </div>
+            <div class="drill-badge">10×</div>
+          </div>
+        </div>
+
+        <div class="bball-note">⚡ Ce physique spécifique remplace ou complète le HIIT du soir. Les qualités développées ici (démarrage, freinage, vitesse latérale) se transfèrent directement en match.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 4 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">4</div>
+        <div class="bball-session-info">
+          <h3>🧠 JEU EN SITUATION</h3>
+          <p>1v1 • Pick & Roll • Drive & Kick • 90 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">👊 1v1 SITUATIONS</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">1v1 depuis le périmètre</div>
+              <div class="drill-item-detail">Attaque défenseur imaginaire (ou réel). 3 possessions max par round. Alterner côtés.</div>
+            </div>
+            <div class="drill-badge">10 rounds</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Post 1v1</div>
+              <div class="drill-item-detail">Dos au panier → pivot → choix : tir mid, drop step, ou retour face</div>
+            </div>
+            <div class="drill-badge">3×8</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🏀 ACTIONS D'ÉQUIPE (solo)</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Drive & Kick simulé</div>
+              <div class="drill-item-detail">Pénétration → simulation passe → replacement → catch & shoot. Utilise un cône comme pivot.</div>
+            </div>
+            <div class="drill-badge">4×8</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Sortie de balle (jeu rapide)</div>
+              <div class="drill-item-detail">Sprint transition → réception ballon → tir ou drive selon décision</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Lecture de Pick & Roll</div>
+              <div class="drill-item-detail">Simuler les 4 options : utiliser l'écran, rejet, passe pop, passe roll</div>
+            </div>
+            <div class="drill-badge">20 min</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🎯 LANCER-FRANCS</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Routine LF post-effort</div>
+              <div class="drill-item-detail">Sprints → 2 LF → repeat. Simule la pression des LF en fin de match quand tu es épuisé.</div>
+            </div>
+            <div class="drill-badge">5 séries</div>
+          </div>
+        </div>
+
+        <div class="bball-note">🧠 Le jeu en situation = ce qui fait la différence entre l'entraîneur et le compétiteur. Comme coach tu connais ces situations — maintenant mets-toi dans la peau du joueur.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 5 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">5</div>
+        <div class="bball-session-info">
+          <h3>🛡️ DÉFENSE & TRANSITION</h3>
+          <p>Footwork défensif • Intercept • Break • 60 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">🛡️ FOOTWORK DÉFENSIF</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Defensive stance + slides</div>
+              <div class="drill-item-detail">Position basse maintenue 3min • Glissé latéral pure sans croisement de pieds</div>
+            </div>
+            <div class="drill-badge">4×3 min</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Drills de close-out</div>
+              <div class="drill-item-detail">Sprint → freinage en slide → main haute sur shooteur imaginaire → recul</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Box out + contrôle rebond</div>
+              <div class="drill-item-detail">Placement corps entre défenseur (imaginaire) et panier → saut de rebond</div>
+            </div>
+            <div class="drill-badge">3×15</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">⚡ TRANSITION RAPIDE</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Rebond → outlet → sprint</div>
+              <div class="drill-item-detail">Simulation rebond → passe outlet imaginaire → sprint full court → layup</div>
+            </div>
+            <div class="drill-badge">8×</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Intercept + contre-attaque</div>
+              <div class="drill-item-detail">Simulation anticipation passe → récup balle → transition offensive seul</div>
+            </div>
+            <div class="drill-badge">6×</div>
+          </div>
+        </div>
+
+        <div class="bball-note">🛡️ En tant que coach tu sais : 80% des points en transition viennent d'une mauvaise défense de rebond. Ce drill te donne les automatismes pour le transmettre à tes joueurs.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 6 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">6</div>
+        <div class="bball-session-info">
+          <h3>🎯 FINITIONS & LAYUPS AVANCÉS</h3>
+          <p>Floater • Euro step • Reverse • Contact • 65 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">☀️ ACTIVATION</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Layup classique 2 mains</div>
+              <div class="drill-item-detail">Alternance droite/gauche × 5 min. Focus sur la montée genou opposé.</div>
+            </div>
+            <div class="drill-badge">5 min</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Finger roll</div>
+              <div class="drill-item-detail">Finition douce au poignet • Lâche le ballon haut, pas fort</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🌀 FINITIONS AVANCÉES</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Euro step droit + gauche</div>
+              <div class="drill-item-detail">Pénétration → 2 pas en décalage latéral → finition sur la planche. 5 reps chaque côté.</div>
+            </div>
+            <div class="drill-badge">4×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Floater (haut de la raquette)</div>
+              <div class="drill-item-detail">Pénétration, 1 ou 2 temps → relâchement mou par-dessus le défenseur imaginaire. Focus : arc haut.</div>
+            </div>
+            <div class="drill-badge">3×12</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Reverse layup (planche inverse)</div>
+              <div class="drill-item-detail">Contournement du panier → finition sur la face opposée de la planche</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">And-1 simulé (contact drill)</div>
+              <div class="drill-item-detail">Partenaire ou cône crée un contact léger → tu finis quand même → foul shot immédiat</div>
+            </div>
+            <div class="drill-badge">4×8</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Scoop shot</div>
+              <div class="drill-item-detail">Finition cuillère sous le bras défenseur. Main basse, geste de cuillère vers le haut.</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🏁 COMPETITION FINISHER</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Layup challenge : 10 de suite</div>
+              <div class="drill-item-detail">Alterner droite et gauche sans rater. Si tu rates → recommence à 0. Record à battre.</div>
+            </div>
+            <div class="drill-badge">Max streak</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Mikan drill × temps</div>
+              <div class="drill-item-detail">Compte tes finitions réussies en 2 minutes. Note ton score. Améliore-le chaque semaine.</div>
+            </div>
+            <div class="drill-badge">2 min × 3</div>
+          </div>
+        </div>
+
+        <div class="bball-note">🎯 Chaque finition dans cette séance doit être maîtrisée des deux mains. Une bonne finition sur ta main faible te rend imprévisible et imprenable pour n'importe quel défenseur.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 7 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">7</div>
+        <div class="bball-session-info">
+          <h3>🎖️ PASSES & VISION DU JEU</h3>
+          <p>Chest pass • No-look • Court vision • Décision • 55 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">🤝 PASSES FONDAMENTALES</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Chest pass contre mur</div>
+              <div class="drill-item-detail">Passe droite de poitrine → récup rebond → répète. Travaille la vitesse de mains.</div>
+            </div>
+            <div class="drill-badge">4×45s</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Bounce pass précise</div>
+              <div class="drill-item-detail">Cible au sol (scotch ou ligne) • Le ballon doit rebondir exactement dessus</div>
+            </div>
+            <div class="drill-badge">3×20</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Overhead pass</div>
+              <div class="drill-item-detail">Passe au-dessus de la tête → outlet pass simulation rebond → partenaire ou mur</div>
+            </div>
+            <div class="drill-badge">3×20</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Passe à une main (baseball pass)</div>
+              <div class="drill-item-detail">Full court → outlet rapide à une main. Distance max. Main forte puis faible.</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">👁️ PASSES AVANCÉES (VISION)</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">No-look pass</div>
+              <div class="drill-item-detail">Regarde d'un côté, passe de l'autre. Travailler avec un partenaire ou en simulation sur 2 cibles.</div>
+            </div>
+            <div class="drill-badge">3×15</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Behind the back pass</div>
+              <div class="drill-item-detail">Dribble → passe dans le dos sur partenaire ou cône. À maîtriser avant de l'utiliser en match.</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Skip pass simulation</div>
+              <div class="drill-item-detail">Passe longue diagonale full court → simuler le catch du receveur et le tir → alternance côtés</div>
+            </div>
+            <div class="drill-badge">4×8</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🧠 DÉCISION PASSE / TIR</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Drive → décision lecture</div>
+              <div class="drill-item-detail">Pénétration → scan 2 options (tir ou passe). Utiliser des cibles ou cônes numérotés. Réagis au signal.</div>
+            </div>
+            <div class="drill-badge">4×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">High-low action</div>
+              <div class="drill-item-detail">Post haut → entrée passe post bas → finition ou kick-out. Simulation solo avec cibles.</div>
+            </div>
+            <div class="drill-badge">3×10</div>
+          </div>
+        </div>
+
+        <div class="bball-note">🎖️ Les meilleurs passeurs du monde voient le jeu à l'avance. Entraîne-toi à regarder où tu NE vas PAS passer pour tromper le défenseur. La vision périphérique se travaille comme un muscle.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 8 -->
+    <div class="bball-session-card">
+      <div class="bball-session-header" onclick="toggleBball(this)">
+        <div class="bball-session-num">8</div>
+        <div class="bball-session-info">
+          <h3>🔥 SÉANCE COMPLÈTE COMPÉTITION</h3>
+          <p>Warm-up NBA • Tir haute intensité • Conditioning • 90 min</p>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="bball-session-body">
+        <div class="drill-block">
+          <div class="drill-label">🌡️ ROUTINE ÉCHAUFFEMENT PRO</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Activation dynamique</div>
+              <div class="drill-item-detail">High knees, fentes marchées, rotation hanches, skip • 5 min sans ballon</div>
+            </div>
+            <div class="drill-badge">5 min</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Mikan drill</div>
+              <div class="drill-item-detail">Layups alternés continus × 3 min. Ne t'arrête jamais. Rythme constant.</div>
+            </div>
+            <div class="drill-badge">3 min</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Ball handling médium</div>
+              <div class="drill-item-detail">Crossover + entre les jambes + dans le dos → 5 min continu. Yeux levés.</div>
+            </div>
+            <div class="drill-badge">5 min</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🎯 BLOC TIR INTENSE (30 min)</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Spot shooting × 5 spots</div>
+              <div class="drill-item-detail">Coin droit, coin gauche, 45° droit, 45° gauche, top. 10 tirs par spot = 50 tirs total. Compte tes réussites.</div>
+            </div>
+            <div class="drill-badge">50 tirs</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Off-the-dribble shoot</div>
+              <div class="drill-item-detail">Dribble en avant → arrêt 2 temps → pull-up. Alterner côtés. Focus : équilibre à l'arrêt.</div>
+            </div>
+            <div class="drill-badge">3×15</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Catch & shoot après sprint</div>
+              <div class="drill-item-detail">Sprint baseline → receive pass (ou auto-pass mur) → tir immédiat. Simule la fatigue de match.</div>
+            </div>
+            <div class="drill-badge">4×10</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">3pts challenge ultra</div>
+              <div class="drill-item-detail">5 spots × 5 tirs à 3pts = 25 tirs. Compte tes paniers. Objectif : 15/25 minimum.</div>
+            </div>
+            <div class="drill-badge">25 tirs</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">⚡ CONDITIONING BASKET</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">17s drill (condition test NBA)</div>
+              <div class="drill-item-detail">Full court et retour 17 fois en 60 secondes → récup 30s → repeat 5x. Le test des pros.</div>
+            </div>
+            <div class="drill-badge">5× avec chrono</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Sprints sur 3/4 court + LF</div>
+              <div class="drill-item-detail">Sprint 3/4 court → arrêt brusque → 2 lancers-francs sous pression → repeat</div>
+            </div>
+            <div class="drill-badge">8 séries</div>
+          </div>
+        </div>
+
+        <div class="drill-block">
+          <div class="drill-label">🏁 COOL-DOWN TECHNIQUE</div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">25 LF calmes</div>
+              <div class="drill-item-detail">Routine identique à chaque fois : respirations → dribbles → tir. Automatisme mental.</div>
+            </div>
+            <div class="drill-badge">25 tirs</div>
+          </div>
+          <div class="drill-item">
+            <div class="drill-item-info">
+              <div class="drill-item-name">Étirements basket-spécifiques</div>
+              <div class="drill-item-detail">Chevilles, quadriceps, ischios, épaules de lancer, poignets</div>
+            </div>
+            <div class="drill-badge">10 min</div>
+          </div>
+        </div>
+
+        <div class="bball-note">🔥 Cette séance simule une vraie journée de match : activation → tir frais → tir sous fatigue → LF de pression finale. Parfaite à faire 2 jours avant un match officiel.</div>
+      </div>
+    </div>
+
+    <!-- TRACKER STATS BASKET -->
+    <div style="background:var(--surface); border:1px solid rgba(255,180,0,0.25); border-radius:var(--radius); padding:18px; margin-bottom:16px;">
+      <div style="font-family:var(--bebas); font-size:20px; letter-spacing:1px; color:#FFB400; margin-bottom:14px">📊 TRACKER DE PROGRESSION BASKET</div>
+      
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted); letter-spacing:1px">% 3 POINTS (note ta réussite)</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input class="form-input" type="number" id="shots-in" placeholder="Paniers" min="0" max="200" style="flex:1; background:var(--surface2)">
+          <span style="color:var(--text-muted); font-size:13px">/</span>
+          <input class="form-input" type="number" id="shots-total" placeholder="Tentatives" min="1" max="200" style="flex:1; background:var(--surface2)">
+          <button class="btn-gold" onclick="logShooting()" style="margin-top:0; width:auto; padding:10px 14px; font-size:12px">LOG</button>
+        </div>
+        <div id="shooting-log" style="display:flex; flex-direction:column; gap:5px; max-height:150px; overflow-y:auto;"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted); letter-spacing:1px">NOTES POST-SÉANCE</div>
+        <textarea id="bb-journal" class="form-input" rows="3" placeholder="Ce qui a marché, ce à améliorer, ressentis... (ex: meilleure main gauche, floater plus précis)" style="background:var(--surface2); resize:none; font-size:12px; line-height:1.5;"></textarea>
+        <button class="btn-gold" onclick="saveBBNote()" style="margin-top:0">💾 SAUVEGARDER NOTE</button>
+        <div id="bb-notes-log" style="display:flex; flex-direction:column; gap:6px; max-height:200px; overflow-y:auto; margin-top:4px;"></div>
+      </div>
+    </div>
+
+    <!-- CONSEIL INTEGRATION -->
+    <div class="full-program-note" style="border-color:rgba(255,180,0,0.2)">
+      🏀 <strong style="color:#FFB400">Intégration basket dans le programme :</strong><br><br>
+      • <strong>Match ou entraînement club</strong> = compte comme séance soir (remplace HIIT ou course)<br>
+      • <strong>Travail technique (tir, dribble)</strong> = peut s'ajouter en plus le matin léger<br>
+      • <strong>Physique basket</strong> = remplace le HIIT maison<br>
+      • <strong>⚠️ Maximum 2 séances basket/semaine</strong> en plus du programme pour ne pas sur-solliciter les genoux et chevilles<br>
+      • La veille d'un match : évite muscu jambes et HIIT intense<br>
+      • <strong>Nutrition basket</strong> : +200 kcal de glucides (riz, banane) les jours de match ou séance longue
+    </div>
+  </div>
+
+</div><!-- .app -->
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPage('home', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Accueil
+  </button>
+  <button class="nav-btn" onclick="showPage('programme', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Programme
+  </button>
+  <button class="nav-btn" onclick="showPage('nutrition', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+    Nutrition
+  </button>
+  <button class="nav-btn" onclick="showPage('suivi', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Suivi
+  </button>
+  <button class="nav-btn" onclick="showPage('basket', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93c4.69 4.69 4.69 9.44 0 14.14M19.07 4.93c-4.69 4.69-4.69 9.44 0 14.14M2 12h20M12 2c0 5.33-2 9.33-6 12s6 6.67 6 12M12 2c0 5.33 2 9.33 6 12s-6 6.67-6 12"/></svg>
+    Basket
+  </button>
+</nav>
+
+<script>
+// ══════════════════════════════════════════
+// DATA: PROGRAMME COMPLET 30 JOURS
+// ══════════════════════════════════════════
+
+const WEEKS = [
+  // SEMAINE 1 — Fondations
+  [
+    {
+      day: "LUNDI", num: 1,
+      tags: ['muscu','cardio'],
+      morning: {
+        type: 'MUSCU — PECTORAUX / TRICEPS / ÉPAULES',
+        icon: '🏋️',
+        duration: '55 min',
+        exercises: [
+          { name: 'Échauffement tapis de course', detail: 'Marche rapide', sets: '10 min', color: 'green' },
+          { name: 'Développé couché barre', detail: '4 séries • 60-70% 1RM • Repos 90s', sets: '4×10', color: 'cyan' },
+          { name: 'Développé incliné haltères', detail: '3 séries • Tempo 3-1-1 • Repos 75s', sets: '3×12', color: 'cyan' },
+          { name: 'Dips machine assistée', detail: '3 séries • Triceps charges', sets: '3×12', color: 'cyan' },
+          { name: 'Élévations latérales haltères', detail: '3 séries • Lent et contrôlé', sets: '3×15', color: 'cyan' },
+          { name: 'Extensions triceps câble', detail: '3 séries • Corde', sets: '3×15', color: 'cyan' },
+          { name: 'Gainage planche', detail: 'Core stabilisateur', sets: '3×45s', color: 'orange' },
+        ],
+        note: '💡 Semaine 1 : Focus sur la FORME, pas les charges. Apprends les mouvements correctement.'
+      },
+      evening: {
+        type: 'COURSE — ENDURANCE FONDAMENTALE',
+        icon: '🏃',
+        duration: '35 min',
+        exercises: [
+          { name: 'Échauffement marche', detail: '', sets: '5 min', color: 'green' },
+          { name: 'Course lente (zone 2)', detail: 'Allure conversationnelle — 6 à 7 km/h', sets: '25 min', color: 'green' },
+          { name: 'Retour au calme marche', detail: 'Étirements cuisses, mollets, hanches', sets: '5 min', color: 'green' },
+        ],
+        note: '🏃 Zone 2 = tu dois pouvoir parler sans t\'essouffler. C\'est la zone de combustion des graisses.'
+      }
+    },
+    {
+      day: "MARDI", num: 2,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — DOS / BICEPS',
+        icon: '🏋️',
+        duration: '55 min',
+        exercises: [
+          { name: 'Tractions machine assistée (Lat Pulldown)', detail: '4 séries prise large', sets: '4×10', color: 'cyan' },
+          { name: 'Rowing barre overhand', detail: '4 séries • Dos bien plat', sets: '4×10', color: 'cyan' },
+          { name: 'Rowing câble basse poulie', detail: '3 séries • Coudes collés', sets: '3×12', color: 'cyan' },
+          { name: 'Face Pull câble', detail: '3 séries • Rotation externe épaules', sets: '3×15', color: 'orange' },
+          { name: 'Curl barre droite', detail: '3 séries • Pas de balancement', sets: '3×12', color: 'cyan' },
+          { name: 'Curl marteau haltères', detail: '3 séries alternés', sets: '3×12', color: 'cyan' },
+        ],
+        note: '💡 Priorité au dos : contracte fort à chaque répétition. Visualise tes omoplates qui se rejoignent.'
+      },
+      evening: {
+        type: 'HIIT — FULL BODY MAISON',
+        icon: '⚡',
+        duration: '30 min',
+        exercises: [
+          { name: 'Échauffement dynamique', detail: 'Jumping jacks, montées genoux, rotation hanches', sets: '5 min', color: 'green' },
+          { name: 'CIRCUIT x4 :', detail: '20s effort / 10s repos (Tabata)', sets: '20 min', color: 'red' },
+          { name: '• Burpees', detail: 'Position haute push-up → saut vertical', sets: '20s×4', color: 'red' },
+          { name: '• Mountain climbers', detail: 'Genoux rapides vers poitrine', sets: '20s×4', color: 'red' },
+          { name: '• Jump squats', detail: 'Descente lente, explosion vers le haut', sets: '20s×4', color: 'red' },
+          { name: '• Push-ups', detail: 'Corps gaîné en permanence', sets: '20s×4', color: 'red' },
+          { name: 'Retour au calme', detail: 'Respiration + étirements', sets: '5 min', color: 'green' },
+        ],
+        note: '⚡ HIIT le soir après muscu = double brûlage calorique. Récupère 2 min entre les circuits complets.'
+      }
+    },
+    {
+      day: "MERCREDI", num: 3,
+      tags: ['muscu','velo'],
+      morning: {
+        type: 'MUSCU — JAMBES / FESSIERS',
+        icon: '🏋️',
+        duration: '60 min',
+        exercises: [
+          { name: 'Squat barre (guidée ou libre)', detail: '4 séries • Descente sous parallèle', sets: '4×10', color: 'cyan' },
+          { name: 'Presse à cuisses', detail: '4 séries • Pieds largeur hanches', sets: '4×12', color: 'cyan' },
+          { name: 'Fentes marchées haltères', detail: '3 séries • Grand pas en avant', sets: '3×10/jambe', color: 'cyan' },
+          { name: 'Leg curl machine', detail: '3 séries • Ischio-jambiers', sets: '3×12', color: 'cyan' },
+          { name: 'Extension jambes machine', detail: '3 séries • Tempo lent descente', sets: '3×15', color: 'cyan' },
+          { name: 'Mollets debout haltères', detail: '4 séries • Amplitude complète', sets: '4×20', color: 'orange' },
+          { name: 'Hip thrust barre', detail: '3 séries • Fessiers ++', sets: '3×12', color: 'cyan' },
+        ],
+        note: '🦵 Jambes = plus grande masse musculaire = plus de testostérone + plus de calories brûlées. NE PAS NÉGLIGER.'
+      },
+      evening: {
+        type: 'VÉLO — ENDURANCE LONGUE',
+        icon: '🚴',
+        duration: '45 min',
+        exercises: [
+          { name: 'Échauffement léger', detail: 'Résistance faible — pédalage fluide', sets: '10 min', color: 'green' },
+          { name: 'Vélo modéré continu', detail: 'Résistance moyenne • 70–80 RPM • Fréquence cardiaque 65–75%', sets: '30 min', color: 'orange' },
+          { name: 'Retour au calme', detail: 'Résistance très faible', sets: '5 min', color: 'green' },
+        ],
+        note: '🚴 Vélo Basic-Fit : programme "Fat Burn" si disponible. Sinon maintiens une résistance où tu transpires mais peux respirer.'
+      }
+    },
+    {
+      day: "JEUDI", num: 4,
+      tags: ['muscu','course'],
+      morning: {
+        type: 'MUSCU — ÉPAULES / TRAPÈZES / CORE',
+        icon: '🏋️',
+        duration: '50 min',
+        exercises: [
+          { name: 'Développé militaire haltères', detail: '4 séries assis • Dos droit', sets: '4×10', color: 'cyan' },
+          { name: 'Élévations frontales haltères', detail: '3 séries alternées', sets: '3×12', color: 'cyan' },
+          { name: 'Shrugs haltères', detail: '4 séries • Haussements épaules', sets: '4×15', color: 'cyan' },
+          { name: 'Lateral raises câble', detail: '3 séries en unilatéral', sets: '3×15', color: 'cyan' },
+          { name: 'Crunchs abdominaux', detail: '4 séries', sets: '4×20', color: 'orange' },
+          { name: 'Planche latérale', detail: '3 séries chaque côté', sets: '3×30s', color: 'orange' },
+          { name: 'Russian twists', detail: 'Avec haltère léger', sets: '3×20', color: 'orange' },
+        ],
+        note: '💡 Les épaules récupèrent vite mais sont sensibles. Pas de charges trop lourdes sur le militaire les 2 premières semaines.'
+      },
+      evening: {
+        type: 'COURSE — INTERVALLES MODÉRÉS',
+        icon: '🏃',
+        duration: '30 min',
+        exercises: [
+          { name: 'Échauffement', detail: 'Marche 5 min', sets: '5 min', color: 'green' },
+          { name: 'Répétitions x6 :', detail: '', sets: '', color: 'green' },
+          { name: '• Course rapide', detail: '8 km/h pendant 3 minutes', sets: '3 min', color: 'orange' },
+          { name: '• Marche récup', detail: '5.5 km/h pendant 2 minutes', sets: '2 min', color: 'green' },
+          { name: 'Retour au calme', detail: 'Étirements complets 5 min', sets: '5 min', color: 'green' },
+        ],
+        note: '📍 Totale distance estimée : 3.5–4 km. Semaine 2 : augmente la vitesse de 0.5 km/h.'
+      }
+    },
+    {
+      day: "VENDREDI", num: 5,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — PECTORAUX / TRICEPS (variation)',
+        icon: '🏋️',
+        duration: '55 min',
+        exercises: [
+          { name: 'Développé décliné haltères', detail: '4 séries • Bas pectoraux', sets: '4×10', color: 'cyan' },
+          { name: 'Chest Fly câble croisé', detail: '3 séries • Contraction forte en fin', sets: '3×12', color: 'cyan' },
+          { name: 'Push-ups lestés ou pieds surélevés', detail: '3 séries', sets: '3×max', color: 'cyan' },
+          { name: 'Kickback triceps câble', detail: '3 séries en supination', sets: '3×15', color: 'cyan' },
+          { name: 'Barre front skull crushers EZ', detail: '3 séries léger', sets: '3×12', color: 'cyan' },
+          { name: 'Dips entre bancs (poids corps)', detail: '3 séries', sets: '3×15', color: 'cyan' },
+        ],
+        note: '💪 Pecs x2/semaine = bonne fréquence pour débuter. Augmente les charges chaque lundi.'
+      },
+      evening: {
+        type: 'HIIT — TABATA CARDIO MAISON',
+        icon: '⚡',
+        duration: '25 min',
+        exercises: [
+          { name: 'Warm-up', detail: 'Rotation dynamique 3 min', sets: '3 min', color: 'green' },
+          { name: 'TABATA 1 : Cardio pur', detail: '8 rounds × (20s effort / 10s repos)', sets: '4 min', color: 'red' },
+          { name: '• High knees', detail: 'Genoux le plus haut possible', sets: '×4', color: 'red' },
+          { name: '• Jumping jacks', detail: 'Bras et jambes synchronisés', sets: '×4', color: 'red' },
+          { name: 'TABATA 2 : Force-cardio', detail: '8 rounds × (20s effort / 10s repos)', sets: '4 min', color: 'red' },
+          { name: '• Squat jumps', detail: 'Explosion maximale', sets: '×4', color: 'red' },
+          { name: '• Push-up + rotation', detail: 'Push-up → rotation latérale', sets: '×4', color: 'red' },
+          { name: 'Core finisher', detail: 'Planche 45s × 3', sets: '5 min', color: 'orange' },
+          { name: 'Cool-down', detail: 'Respiration + étirements', sets: '4 min', color: 'green' },
+        ],
+        note: '⚡ Vendredi soir = dernière séance de la semaine. Donne tout. Repos samedi !'
+      }
+    },
+    {
+      day: "SAMEDI", num: 6,
+      tags: ['velo','repos'],
+      morning: {
+        type: 'VÉLO — SORTIE LONGUE RÉCUP ACTIVE',
+        icon: '🚴',
+        duration: '60 min',
+        exercises: [
+          { name: 'Vélo Basic-Fit cardio long', detail: 'Programme "Endurance" • Résistance légère-modérée', sets: '50 min', color: 'orange' },
+          { name: 'Ou vélo extérieur', detail: '15–20 km à allure confortable', sets: '60 min', color: 'green' },
+        ],
+        note: '🚴 Samedi = récupération active. Effort modéré, pas épuisant. Idéal pour continuer à brûler les graisses sans stresser les muscles.'
+      },
+      evening: {
+        type: 'RÉCUPÉRATION ACTIVE — MAISON',
+        icon: '🧘',
+        duration: '20 min',
+        exercises: [
+          { name: 'Étirements passifs complets', detail: 'Quadriceps, ischio, mollets, pecs, dos', sets: '10 min', color: 'purple' },
+          { name: 'Foam rolling (si tu en as)', detail: 'Ou auto-massage jambes et dos', sets: '5 min', color: 'purple' },
+          { name: 'Respiration abdominale profonde', detail: 'Relaxation neuromusculaire', sets: '5 min', color: 'purple' },
+        ],
+        note: '🧘 La récupération compte autant que l\'entraînement. Pas de course, pas de HIIT ce soir.'
+      }
+    },
+    {
+      day: "DIMANCHE", num: 7,
+      tags: ['repos'],
+      morning: {
+        type: 'REPOS COMPLET',
+        icon: '😴',
+        duration: '—',
+        exercises: [
+          { name: 'Journée OFF totale', detail: 'Sommeil, alimentation soignée, récupération', sets: '', color: 'purple' },
+          { name: 'Optionnel : marche 30 min', detail: 'Très léger, sans effort', sets: '30 min', color: 'green' },
+        ],
+        note: '😴 Le dimanche est SACRÉ. Tes muscles poussent pendant le repos, pas pendant l\'effort.'
+      },
+      evening: {
+        type: 'PRÉPARATION SEMAINE 2',
+        icon: '📋',
+        duration: '15 min',
+        exercises: [
+          { name: 'Prépare tes repas de la semaine', detail: 'Batch cooking : riz, poulet, légumes', sets: '', color: 'orange' },
+          { name: 'Réévalue tes charges muscu', detail: 'Augmenter de 5% si les séries étaient faciles', sets: '', color: 'cyan' },
+        ],
+        note: '📈 Semaine 2 : toutes les charges augmentent de 5%. La progression linéaire est la clé.'
+      }
+    }
+  ],
+
+  // SEMAINE 2 — Progression
+  [
+    {
+      day: "LUNDI", num: 8,
+      tags: ['muscu','course'],
+      morning: {
+        type: 'MUSCU — PECTORAUX / TRICEPS / ÉPAULES +5%',
+        icon: '🏋️',
+        duration: '60 min',
+        exercises: [
+          { name: 'Développé couché barre', detail: '+5% charges vs S1 • 4 séries', sets: '4×10', color: 'cyan' },
+          { name: 'Développé incliné haltères', detail: '+5% • Tempo plus lent', sets: '3×10', color: 'cyan' },
+          { name: 'Câble fly croisé', detail: 'Nouvelle variante pour les fibres internes', sets: '3×15', color: 'cyan' },
+          { name: 'Développé militaire haltères', detail: 'Assis • Plus lourd qu\'S1', sets: '3×10', color: 'cyan' },
+          { name: 'Extensions triceps câble', detail: 'Corde • 4 séries', sets: '4×12', color: 'cyan' },
+          { name: 'Core : Abs roulette ou hanging knee raise', detail: '3 séries', sets: '3×10', color: 'orange' },
+        ],
+        note: '📈 SEMAINE 2 : Augmentation charges de 5% sur tous les exercices de base. Note tes charges dans l\'appli Suivi.'
+      },
+      evening: {
+        type: 'COURSE — INTERVALLES AMÉLIORÉS',
+        icon: '🏃',
+        duration: '35 min',
+        exercises: [
+          { name: 'Échauffement marche', detail: '', sets: '5 min', color: 'green' },
+          { name: 'Répétitions x8 (vs 6 en S1) :', detail: '', sets: '', color: 'green' },
+          { name: '• Course 8.5 km/h', detail: '+0.5 km/h vs S1', sets: '3 min', color: 'orange' },
+          { name: '• Marche récup', detail: '5.5 km/h', sets: '1.5 min', color: 'green' },
+          { name: 'Cool-down', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '🏃 Distance estimée : 4.5–5 km. Les temps de récupération diminuent chaque semaine.'
+      }
+    },
+    {
+      day: "MARDI", num: 9,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — DOS / BICEPS +5%',
+        icon: '🏋️',
+        duration: '60 min',
+        exercises: [
+          { name: 'Tractions assistées ou lestées', detail: 'Si S1 était facile : moins d\'assistance', sets: '4×10', color: 'cyan' },
+          { name: 'Rowing T-bar', detail: 'Variante du rowing barre', sets: '4×10', color: 'cyan' },
+          { name: 'Rowing haltère unilatéral', detail: '3 séries chaque bras • Amplitude complète', sets: '3×12', color: 'cyan' },
+          { name: 'Tirage poulie haute prise neutre', detail: '3 séries', sets: '3×12', color: 'cyan' },
+          { name: 'Curl concentré haltère', detail: '3 séries chaque bras', sets: '3×12', color: 'cyan' },
+          { name: 'Curl câble basse poulie', detail: '3 séries bilatéral', sets: '3×15', color: 'cyan' },
+        ],
+        note: '💡 Variété dans les exercices dos = plus de fibres musculaires recrutées = plus de croissance.'
+      },
+      evening: {
+        type: 'HIIT — CIRCUIT TRAINING AVANCÉ',
+        icon: '⚡',
+        duration: '35 min',
+        exercises: [
+          { name: 'Warm-up', detail: '5 min dynamique', sets: '5 min', color: 'green' },
+          { name: '5 CIRCUITS x 5 exercices :', detail: '45s effort / 15s repos entre exercices • 90s entre circuits', sets: '25 min', color: 'red' },
+          { name: '• Burpee avec saut', detail: 'Complet avec clap en hauteur', sets: '45s', color: 'red' },
+          { name: '• Squat saut', detail: '', sets: '45s', color: 'red' },
+          { name: '• Mountain climbers rapides', detail: '', sets: '45s', color: 'red' },
+          { name: '• Push-up pike', detail: 'Push-up + position V inversé', sets: '45s', color: 'red' },
+          { name: '• Sprint sur place', detail: 'Genoux ultra hauts', sets: '45s', color: 'red' },
+          { name: 'Cool-down', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '⚡ HIIT S2 = durée augmentée + intensité augmentée. Tu brûles ~350-450 kcal sur cette séance.'
+      }
+    },
+    {
+      day: "MERCREDI", num: 10,
+      tags: ['muscu','velo'],
+      morning: {
+        type: 'MUSCU — JAMBES INTENSIFIÉ',
+        icon: '🏋️',
+        duration: '65 min',
+        exercises: [
+          { name: 'Squat barre +5%', detail: '5 séries (vs 4 en S1)', sets: '5×8', color: 'cyan' },
+          { name: 'Presse à cuisses charge maximale', detail: '4 séries • Pieds hauts pour fessiers', sets: '4×10', color: 'cyan' },
+          { name: 'Bulgarian split squat haltères', detail: 'Pied arrière sur banc • 3 séries', sets: '3×10/j', color: 'cyan' },
+          { name: 'Romanian deadlift haltères', detail: '4 séries • Dos droit, bascule hanches', sets: '4×10', color: 'cyan' },
+          { name: 'Leg curl machine', detail: '4 séries', sets: '4×12', color: 'cyan' },
+          { name: 'Step-up haltères', detail: 'Sur banc de musculation', sets: '3×12/j', color: 'cyan' },
+          { name: 'Mollets assis machine', detail: '4 séries', sets: '4×20', color: 'orange' },
+        ],
+        note: '🦵 5 séries de squats = la clé pour une progression rapide. Ajoute 2.5 kg chaque semaine.'
+      },
+      evening: {
+        type: 'VÉLO — INTERVALLES VÉLO',
+        icon: '🚴',
+        duration: '40 min',
+        exercises: [
+          { name: 'Échauffement', detail: 'Résistance 3/10', sets: '5 min', color: 'green' },
+          { name: '8 sprints vélo :', detail: '', sets: '', color: 'orange' },
+          { name: '• Sprint max résistance 7/10', detail: '30 secondes à fond', sets: '30s × 8', color: 'orange' },
+          { name: '• Récup légère résistance 3/10', detail: '90 secondes', sets: '90s × 8', color: 'green' },
+          { name: 'Pédalage récup', detail: 'Résistance 2/10', sets: '10 min', color: 'green' },
+        ],
+        note: '🚴 Vélo par intervalles = brûle plus de graisses en moins de temps. Mode "Interval" sur les vélos Basic-Fit.'
+      }
+    },
+    {
+      day: "JEUDI", num: 11,
+      tags: ['muscu','course'],
+      morning: {
+        type: 'MUSCU — FULL BODY COMPOSÉ',
+        icon: '🏋️',
+        duration: '60 min',
+        exercises: [
+          { name: 'Soulevé de terre (Deadlift)', detail: '5 séries • EXERCICE ROI — Forme parfaite', sets: '5×6', color: 'cyan' },
+          { name: 'Développé militaire barre', detail: '4 séries • Debout ou assis', sets: '4×8', color: 'cyan' },
+          { name: 'Tractions assistées', detail: '4 séries • Large grip', sets: '4×8', color: 'cyan' },
+          { name: 'Dips', detail: '3 séries • Charge si possible', sets: '3×10', color: 'cyan' },
+          { name: 'Curl barre + Extensions triceps', detail: 'Super-set • 3 séries chaque', sets: '3×12ss', color: 'orange' },
+          { name: 'Planche 60s', detail: '3 séries', sets: '3×60s', color: 'orange' },
+        ],
+        note: '💡 Le Deadlift = exercice qui recrute le plus de muscles. Apprends-le avec un miroir ou un coach Basic-Fit.'
+      },
+      evening: {
+        type: 'COURSE — TEMPO RUN',
+        icon: '🏃',
+        duration: '30 min',
+        exercises: [
+          { name: 'Échauffement', detail: 'Marche 5 min puis troting léger', sets: '5 min', color: 'green' },
+          { name: 'Tempo run continu', detail: 'Allure "inconfortable mais possible" • 8.5–9 km/h', sets: '20 min', color: 'orange' },
+          { name: 'Cool-down', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '🏃 Tempo run = fréquence cardiaque 80–85%. Améliore ton endurance aérobie et brûle les graisses.'
+      }
+    },
+    {
+      day: "VENDREDI", num: 12,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — PUSH DAY INTENSIFIÉ',
+        icon: '🏋️',
+        duration: '60 min',
+        exercises: [
+          { name: 'Développé couché haltères', detail: 'Amplitude complète • Coudes 45°', sets: '4×10', color: 'cyan' },
+          { name: 'Machine chest press', detail: '4 séries • Unilatéral si possible', sets: '4×12', color: 'cyan' },
+          { name: 'Dips lestés', detail: 'Ajoute du poids si facile', sets: '4×10', color: 'cyan' },
+          { name: 'Arnold press haltères', detail: '4 séries • Rotation pronation/supination', sets: '4×10', color: 'cyan' },
+          { name: 'Close grip bench (prise serrée)', detail: '3 séries • Triceps focus', sets: '3×10', color: 'cyan' },
+          { name: 'Cable lateral raise + rear delt fly', detail: 'Super-set 3 séries', sets: '3×15ss', color: 'orange' },
+        ],
+        note: '📈 Semaine 2 : si tu arrives à 3 séries à 12 reps avec bonne forme → augmente les charges vendredi.'
+      },
+      evening: {
+        type: 'HIIT — PYRAMIDE MAISON',
+        icon: '⚡',
+        duration: '30 min',
+        exercises: [
+          { name: 'Warm-up', detail: '', sets: '3 min', color: 'green' },
+          { name: 'PYRAMIDE MONTANTE :', detail: 'Le nombre de reps augmente chaque round', sets: '15 min', color: 'red' },
+          { name: '• Round 1 (5 reps)', detail: 'Burpee, squat jump, push-up', sets: '5 chaque', color: 'red' },
+          { name: '• Round 2 (10 reps)', detail: 'Burpee, squat jump, push-up', sets: '10 chaque', color: 'red' },
+          { name: '• Round 3 (15 reps)', detail: 'Burpee, squat jump, push-up', sets: '15 chaque', color: 'red' },
+          { name: '• Round 4 (20 reps)', detail: 'Burpee, squat jump, push-up', sets: '20 chaque', color: 'red' },
+          { name: 'Core + Retour au calme', detail: '', sets: '7 min', color: 'green' },
+        ],
+        note: '🔥 Pyramide = tu n\'as jamais le temps de souffler. Environ 400-500 kcal brûlées cette séance.'
+      }
+    },
+    {
+      day: "SAMEDI", num: 13,
+      tags: ['cardio','repos'],
+      morning: {
+        type: 'COURSE + VÉLO — SORTIE MIXTE',
+        icon: '🏃',
+        duration: '50 min',
+        exercises: [
+          { name: 'Course extérieure légère', detail: '20 min à allure tranquille', sets: '20 min', color: 'green' },
+          { name: 'Vélo stationnaire récup', detail: '25 min résistance légère', sets: '25 min', color: 'orange' },
+          { name: 'Étirements actifs', detail: '', sets: '5 min', color: 'purple' },
+        ],
+        note: '🌿 Récupération active S2 : plus longue car semaine plus intense. Profite de l\'air frais si possible.'
+      },
+      evening: {
+        type: 'RÉCUPÉRATION + BILAN S2',
+        icon: '📊',
+        duration: '20 min',
+        exercises: [
+          { name: 'Pesée du matin (à noter)', detail: 'Toujours le matin à jeun', sets: '', color: 'orange' },
+          { name: 'Étirements complets 15 min', detail: '', sets: '15 min', color: 'purple' },
+          { name: 'Prépare tes repas S3', detail: 'Batch cooking', sets: '', color: 'green' },
+        ],
+        note: '📊 Après S2 : tu devrais avoir perdu 1.5 à 2.5 kg. Note ton poids dans Suivi → Courbe de poids.'
+      }
+    },
+    {
+      day: "DIMANCHE", num: 14,
+      tags: ['repos'],
+      morning: { type: 'REPOS COMPLET — BILAN MI-PROGRAMME', icon: '😴', duration: '—',
+        exercises: [{ name: 'Repos total', detail: 'Ton corps construit du muscle aujourd\'hui', sets: '', color: 'purple' }],
+        note: '🎉 Mi-programme ! 2 semaines d\'elite. Les séances S3 deviennent plus lourdes et plus intenses.' },
+      evening: { type: 'PRÉPARATION SEMAINE 3', icon: '📋', duration: '15 min',
+        exercises: [{ name: 'Augmentation charges +7.5%', detail: 'S3 = intensification', sets: '', color: 'cyan' }],
+        note: '💪 SEMAINE 3 : nouveau palier. Charges +7.5% par rapport à S1. Nouveaux exercices ajoutés.' }
+    }
+  ],
+
+  // SEMAINE 3 — Intensification
+  [
+    {
+      day: "LUNDI", num: 15,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — UPPER BODY PUSH INTENSIFIÉ',
+        icon: '🏋️',
+        duration: '65 min',
+        exercises: [
+          { name: 'Développé couché barre +7.5%', detail: 'Travailler jusqu\'à 8 reps max', sets: '5×8', color: 'cyan' },
+          { name: 'Développé incliné haltères lourd', detail: '4 séries', sets: '4×8', color: 'cyan' },
+          { name: 'Dips lestés', detail: '5 kg minimum si possible', sets: '4×8', color: 'cyan' },
+          { name: 'Pec deck machine', detail: 'Finisher isolation pecs', sets: '3×15', color: 'cyan' },
+          { name: 'Développé militaire lourd', detail: '4 séries', sets: '4×8', color: 'cyan' },
+          { name: 'Skull crushers EZ bar', detail: '4 séries', sets: '4×10', color: 'cyan' },
+          { name: 'Face Pull + Rear Delt', detail: 'Santé des épaules !', sets: '3×20', color: 'orange' },
+        ],
+        note: '🔥 SEMAINE 3 : passage aux séries courtes et lourdes (5×8). Force maximale = plus de muscle + métabolisme élevé.'
+      },
+      evening: {
+        type: 'HIIT — COMBAT MAISON',
+        icon: '⚡',
+        duration: '35 min',
+        exercises: [
+          { name: 'Warm-up boxe (shadow)', detail: 'Combinaisons légères, hanches actives', sets: '5 min', color: 'green' },
+          { name: 'CIRCUIT COMBAT x5 :', detail: '40s effort / 20s repos', sets: '25 min', color: 'red' },
+          { name: '• Jab-cross-squat', detail: '2 coups + squat complet', sets: '40s', color: 'red' },
+          { name: '• Burpee + uppercut', detail: 'Debout → couché → 2 uppercuts', sets: '40s', color: 'red' },
+          { name: '• Crochet + jump', detail: '2 crochets + saut explosif', sets: '40s', color: 'red' },
+          { name: '• Défense + contre', detail: 'Esquive + frappe retour', sets: '40s', color: 'red' },
+          { name: '• Sprint sur place MAX', detail: '', sets: '40s', color: 'red' },
+          { name: 'Cool-down', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '🥊 Séance fun et intense. Pas besoin de savoir boxer — l\'objectif c\'est l\'engagement musculaire total.'
+      }
+    },
+    {
+      day: "MARDI", num: 16,
+      tags: ['muscu','course'],
+      morning: {
+        type: 'MUSCU — PULL INTENSIFIÉ + BICEPS',
+        icon: '🏋️',
+        duration: '65 min',
+        exercises: [
+          { name: 'Tractions (non assistées si possible)', detail: '5 séries max', sets: '5×max', color: 'cyan' },
+          { name: 'Rowing barre en supination', detail: '5 séries • Sous-face = plus biceps', sets: '5×8', color: 'cyan' },
+          { name: 'Rowing machine/Hammer Strength', detail: '4 séries', sets: '4×10', color: 'cyan' },
+          { name: 'Tirage buste vertical câble', detail: '3 séries prise neutre', sets: '3×12', color: 'cyan' },
+          { name: 'Curl barre lourd', detail: 'Charges maximales sécurisées', sets: '4×8', color: 'cyan' },
+          { name: 'Curl araignée haltères', detail: 'Isolation complète biceps', sets: '3×12', color: 'cyan' },
+          { name: 'Gainage L-sit ou hanging', detail: '3×20s', sets: '3×20s', color: 'orange' },
+        ],
+        note: '💪 Tractions sans assistance = objectif S3. Demande à un coach Basic-Fit de vérifier ta forme sur les tractions.'
+      },
+      evening: {
+        type: 'COURSE — 5 KM PROGRESSIF',
+        icon: '🏃',
+        duration: '35 min',
+        exercises: [
+          { name: 'Échauffement marche', detail: '', sets: '5 min', color: 'green' },
+          { name: 'Km 1 — allure lente', detail: '7 km/h', sets: '', color: 'green' },
+          { name: 'Km 2 — allure modérée', detail: '8 km/h', sets: '', color: 'orange' },
+          { name: 'Km 3 — allure course', detail: '9 km/h', sets: '', color: 'orange' },
+          { name: 'Km 4 — allure soutenue', detail: '9.5 km/h', sets: '', color: 'red' },
+          { name: 'Km 5 — finish', detail: '10 km/h ou max possible', sets: '', color: 'red' },
+          { name: 'Cool-down', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '🏃 Objectif S3 = 5 km en moins de 32 min. C\'est largement faisable si tu as suivi S1 et S2.'
+      }
+    },
+    {
+      day: "MERCREDI", num: 17,
+      tags: ['muscu','velo'],
+      morning: {
+        type: 'MUSCU — JAMBES FORCE MAX',
+        icon: '🏋️',
+        duration: '70 min',
+        exercises: [
+          { name: 'Squat barre LOURD', detail: '5 séries × 6 reps • Repos 3 min entre séries', sets: '5×6', color: 'cyan' },
+          { name: 'Presse à cuisses charge max', detail: '4 séries × 8 reps', sets: '4×8', color: 'cyan' },
+          { name: 'Romanian Deadlift barre', detail: '4 séries • Ischio-jambiers', sets: '4×8', color: 'cyan' },
+          { name: 'Hip thrust barre lourde', detail: '4 séries • Amplitude maximale', sets: '4×10', color: 'cyan' },
+          { name: 'Leg press semelle haute (fessiers)', detail: '3 séries', sets: '3×12', color: 'cyan' },
+          { name: 'Mollets debout charge max', detail: '5 séries lents', sets: '5×15', color: 'orange' },
+        ],
+        note: '🔥 Séance jambes S3 = la plus intense du programme. Tu devrais être incapable de marcher normalement le lendemain matin 😅'
+      },
+      evening: {
+        type: 'VÉLO — SIMULATION MONTAGNE',
+        icon: '🚴',
+        duration: '45 min',
+        exercises: [
+          { name: 'Échauffement plat', detail: '', sets: '5 min', color: 'green' },
+          { name: 'Programme "Hill" ou manuel :', detail: '', sets: '', color: 'orange' },
+          { name: '5 min résistance 6/10', detail: 'Simulation côte', sets: '×4', color: 'orange' },
+          { name: '2 min résistance 3/10', detail: 'Descente récup', sets: '×4', color: 'green' },
+          { name: 'Récup légère', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '🚴 Résistance élevée + cadence basse = renforce les jambes ET brûle les graisses. Parfait après squats.'
+      }
+    },
+    {
+      day: "JEUDI", num: 18,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — CORPS ENTIER EXPLOSIF',
+        icon: '🏋️',
+        duration: '60 min',
+        exercises: [
+          { name: 'Clean & press haltères', detail: 'Mouvement olympique léger • Explosif', sets: '5×5', color: 'cyan' },
+          { name: 'Squat sauté avec haltères', detail: 'Légers (5 kg) • Atterrissage souple', sets: '4×10', color: 'cyan' },
+          { name: 'Push-up explosif (clap push-up)', detail: '3 séries maximum', sets: '3×max', color: 'cyan' },
+          { name: 'Kettlebell (ou haltère) swing', detail: '4 séries • Propulsion hanches', sets: '4×20', color: 'cyan' },
+          { name: 'Box jump ou step-up explosif', detail: '4 séries', sets: '4×8', color: 'cyan' },
+          { name: 'Pallof press câble', detail: 'Anti-rotation core', sets: '3×15/c', color: 'orange' },
+        ],
+        note: '⚡ Exercices explosifs S3 = puissance + calorie burn élevé. Charge légère, vitesse maximale d\'exécution.'
+      },
+      evening: {
+        type: 'HIIT — DENSITY TRAINING MAISON',
+        icon: '⚡',
+        duration: '30 min',
+        exercises: [
+          { name: 'Warm-up', detail: '', sets: '5 min', color: 'green' },
+          { name: 'EMOM 20 min :', detail: 'Every Minute On the Minute', sets: '20 min', color: 'red' },
+          { name: 'Minute impaires : 15 burpees', detail: 'Reste du temps = repos', sets: '', color: 'red' },
+          { name: 'Minutes paires : 20 mountain climbers', detail: 'Reste du temps = repos', sets: '', color: 'red' },
+          { name: 'Finisher Core', detail: '3×max planche', sets: '5 min', color: 'orange' },
+        ],
+        note: '⏱️ EMOM = format brutal mais court. Plus tu vas vite, plus tu te reposes. Très efficace pour le métabolisme.'
+      }
+    },
+    {
+      day: "VENDREDI", num: 19,
+      tags: ['muscu','course'],
+      morning: {
+        type: 'MUSCU — FULL UPPER + DÉFINITION',
+        icon: '🏋️',
+        duration: '60 min',
+        exercises: [
+          { name: 'Superset 1 : Développé couché + Rowing barre', detail: '4 séries chaque • 90s repos', sets: '4×10ss', color: 'cyan' },
+          { name: 'Superset 2 : Développé militaire + Tirage', detail: '4 séries chaque', sets: '4×10ss', color: 'cyan' },
+          { name: 'Superset 3 : Curl + Extensions triceps', detail: '4 séries chaque', sets: '4×12ss', color: 'cyan' },
+          { name: 'Tri-set épaules :', detail: 'Latérale + Frontale + Rear delt • 3 séries', sets: '3×12×3', color: 'orange' },
+          { name: 'Ab circuit final', detail: 'Crunch, bicycle, leg raise • 3 séries', sets: '3×15×3', color: 'orange' },
+        ],
+        note: '🔥 Supersets = double la densité d\'entraînement. Ton corps brûle encore des calories 24h après.'
+      },
+      evening: {
+        type: 'COURSE — 6 KM LIBRE',
+        icon: '🏃',
+        duration: '40 min',
+        exercises: [
+          { name: '6 km à allure libre', detail: 'Gère ton effort toi-même • Essaie de finir en dessous de 38 min', sets: '6 km', color: 'orange' },
+          { name: 'Ou : 35 min continue tapis', detail: '8.5–9 km/h constant', sets: '35 min', color: 'orange' },
+        ],
+        note: '🏃 Fin de semaine 3 de course. Tu remarques que courir est devenu plus facile. C\'est normal et attendu !'
+      }
+    },
+    {
+      day: "SAMEDI", num: 20,
+      tags: ['velo','repos'],
+      morning: {
+        type: 'VÉLO LONG + STRETCHING',
+        icon: '🚴',
+        duration: '70 min',
+        exercises: [
+          { name: 'Vélo continu zone 2', detail: 'Résistance modérée • 75 RPM • 65 min', sets: '65 min', color: 'orange' },
+          { name: 'Étirements hamstrings et dos', detail: 'Post-vélo immédiat', sets: '5 min', color: 'purple' },
+        ],
+        note: '🚴 Plus longue séance vélo du programme. Si tu peux aller à l\'extérieur, fais 25–30 km à allure tranquille.'
+      },
+      evening: {
+        type: 'MOBILITÉ + RÉCUPÉRATION',
+        icon: '🧘',
+        duration: '25 min',
+        exercises: [
+          { name: 'Yoga flow doux', detail: 'Cat-cow, pigeon, chien tête en bas', sets: '10 min', color: 'purple' },
+          { name: 'Étirements statiques', detail: 'Tout le corps • 30s par position', sets: '15 min', color: 'purple' },
+        ],
+        note: '🧘 Semaine 3 = la plus dure physiquement. Récupère bien pour finir en beauté la semaine 4.'
+      }
+    },
+    {
+      day: "DIMANCHE", num: 21,
+      tags: ['repos'],
+      morning: { type: 'REPOS — PESÉE BILAN S3', icon: '😴', duration: '—',
+        exercises: [{ name: 'Repos total + pesée', detail: 'Tu devrais être à -3 à -4.5 kg', sets: '', color: 'purple' }],
+        note: '📊 Mi-bilan : si tu as bien suivi, tu es à -3 à -5 kg. Les résultats musculaires sont visibles maintenant.' },
+      evening: { type: 'PRÉPARATION SEMAINE 4', icon: '📋', duration: '10 min',
+        exercises: [{ name: 'Semaine 4 = intensité maximale', detail: 'Charges les plus lourdes du programme', sets: '', color: 'cyan' }],
+        note: '🏆 SEMAINE 4 = LA SEMAINE FINALE. On pousse TOUT au maximum.' }
+    }
+  ],
+
+  // SEMAINE 4 — Peak / Maximum
+  [
+    {
+      day: "LUNDI", num: 22,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — PUSH SEMAINE FINALE',
+        icon: '🏋️',
+        duration: '70 min',
+        exercises: [
+          { name: 'Développé couché barre — CHARGE MAXIMALE', detail: '6 séries × 6 reps • Max de la semaine', sets: '6×6', color: 'cyan' },
+          { name: 'Développé incliné haltères lourd', detail: '5 séries', sets: '5×8', color: 'cyan' },
+          { name: 'Dips lestés max', detail: '5 séries', sets: '5×6', color: 'cyan' },
+          { name: 'Flyes câble croisés', detail: '4 séries de définition', sets: '4×15', color: 'cyan' },
+          { name: 'Développé militaire barre debout', detail: '5 séries', sets: '5×8', color: 'cyan' },
+          { name: 'Extensions triceps lestées', detail: '4 séries', sets: '4×10', color: 'cyan' },
+          { name: 'Core final', detail: 'Planche + bicycle + hanging knee raise', sets: '3 exercices', color: 'orange' },
+        ],
+        note: '🏆 SEMAINE 4 = PEAK. Charges maximales = nouveau record personnel. Objectif : +15% vs S1 sur chaque exercice.'
+      },
+      evening: {
+        type: 'HIIT — SÉANCE FINALE ULTIME',
+        icon: '⚡',
+        duration: '40 min',
+        exercises: [
+          { name: 'Warm-up', detail: '', sets: '5 min', color: 'green' },
+          { name: 'FINALE : 6 ROUNDS :', detail: '50s effort / 10s repos', sets: '30 min', color: 'red' },
+          { name: '• Burpee box jump (sur step/banc)', detail: '', sets: '50s', color: 'red' },
+          { name: '• Thrusters haltères légers', detail: 'Squat + Press overhead en un mouvement', sets: '50s', color: 'red' },
+          { name: '• Mountain climbers alternés', detail: '', sets: '50s', color: 'red' },
+          { name: '• Plyo push-ups', detail: 'Push-up explosif', sets: '50s', color: 'red' },
+          { name: '• Squat jump 180°', detail: 'Rotation dans les airs', sets: '50s', color: 'red' },
+          { name: '• Sprint max place', detail: 'Tout donner', sets: '50s', color: 'red' },
+          { name: 'Cool-down final', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '🔥 Séance HIIT finale la plus intense. Tu mérites de transpirer à fond cette semaine !'
+      }
+    },
+    {
+      day: "MARDI", num: 23,
+      tags: ['muscu','course'],
+      morning: {
+        type: 'MUSCU — PULL CHARGE MAXIMALE',
+        icon: '🏋️',
+        duration: '70 min',
+        exercises: [
+          { name: 'Tractions non assistées — VOLUME MAX', detail: '6 séries jusqu\'à l\'échec', sets: '6×max', color: 'cyan' },
+          { name: 'Rowing barre lourd', detail: '5 séries', sets: '5×8', color: 'cyan' },
+          { name: 'Tirage haute poulie prise serrée', detail: '4 séries', sets: '4×10', color: 'cyan' },
+          { name: 'Rowing haltère unilat max', detail: '4 séries chaque bras', sets: '4×8/b', color: 'cyan' },
+          { name: 'Curl barre 21s (7+7+7)', detail: 'Technique avancée biceps', sets: '4 séries', color: 'cyan' },
+          { name: 'Reverse curl câble', detail: 'Avant-bras + biceps', sets: '3×15', color: 'cyan' },
+          { name: 'Deadhang 30s + Farmers walk', detail: 'Grip final', sets: '3 séries', color: 'orange' },
+        ],
+        note: '💪 Technique 21s biceps = 7 reps bas de course + 7 reps haut + 7 reps complet. INTENSE.'
+      },
+      evening: {
+        type: 'COURSE — 7 KM RECORD PERSONNEL',
+        icon: '🏃',
+        duration: '45 min',
+        exercises: [
+          { name: 'Objectif S4 : 7 km', detail: 'À ton meilleur rythme • Essaie sous 44 min', sets: '7 km', color: 'red' },
+          { name: 'Alternativement : 40 min tapis', detail: '9–10 km/h selon forme', sets: '40 min', color: 'orange' },
+        ],
+        note: '🏆 Si tu peux courir 7 km alors qu\'au début tu courais 25 min max — c\'est une transformation physique réelle.'
+      }
+    },
+    {
+      day: "MERCREDI", num: 24,
+      tags: ['muscu','velo'],
+      morning: {
+        type: 'MUSCU — JAMBES — RECORD SQUAT',
+        icon: '🏋️',
+        duration: '70 min',
+        exercises: [
+          { name: 'SQUAT BARRE — MAX SEMAINE', detail: '6 séries × 5 reps • Nouveau record', sets: '6×5', color: 'cyan' },
+          { name: 'Presse à cuisses charge totale', detail: 'Maximum que tu peux charger', sets: '4×8', color: 'cyan' },
+          { name: 'Romanian deadlift barre lourd', detail: '5 séries', sets: '5×8', color: 'cyan' },
+          { name: 'Hip thrust maximum', detail: '5 séries • Charge la plus élevée', sets: '5×8', color: 'cyan' },
+          { name: 'Fentes marchées avec barre', detail: 'Plus difficile qu\'haltères', sets: '4×10/j', color: 'cyan' },
+          { name: 'Calf raise machine lestée', detail: '5 séries lentes', sets: '5×15', color: 'orange' },
+        ],
+        note: '🏆 Record semaine 4 : tu devrais squatter 15–20% de plus qu\'en S1. Note ton record personnel dans Suivi.'
+      },
+      evening: {
+        type: 'VÉLO — SPRINT FINAL',
+        icon: '🚴',
+        duration: '40 min',
+        exercises: [
+          { name: 'Échauffement', detail: '', sets: '5 min', color: 'green' },
+          { name: '10 SPRINTS MAXIMAUX :', detail: '', sets: '30 min', color: 'red' },
+          { name: '• Sprint vélo 95% effort', detail: 'Résistance 8/10 pendant 20 secondes', sets: '20s × 10', color: 'red' },
+          { name: '• Récup active', detail: 'Résistance 2/10 pendant 100 secondes', sets: '100s × 10', color: 'green' },
+          { name: 'Cool-down', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '🚴 Sprints vélo 95% = tu devrais ne plus pouvoir parler pendant les sprints. Très bonne récup après les jambes.'
+      }
+    },
+    {
+      day: "JEUDI", num: 25,
+      tags: ['muscu','hiit'],
+      morning: {
+        type: 'MUSCU — FULL BODY FORCE FINALE',
+        icon: '🏋️',
+        duration: '65 min',
+        exercises: [
+          { name: 'Deadlift barre — CHARGE MAX', detail: '5 séries × 5 reps • Ton meilleur poids', sets: '5×5', color: 'cyan' },
+          { name: 'Développé couché + Tractions', detail: 'Superset 4 séries', sets: '4×8ss', color: 'cyan' },
+          { name: 'Squat avant + Développé militaire', detail: 'Superset 4 séries', sets: '4×8ss', color: 'cyan' },
+          { name: 'Dips + Curl barre', detail: 'Superset 4 séries', sets: '4×10ss', color: 'cyan' },
+          { name: 'Core : Draagon flag ou planche chargée', detail: 'Si possible', sets: '3 séries', color: 'orange' },
+        ],
+        note: '💥 Séance full body S4 = ton bilan de force. Compare tes charges à S1 pour mesurer ta progression réelle.'
+      },
+      evening: {
+        type: 'HIIT — LAST CHANCE BURN',
+        icon: '⚡',
+        duration: '35 min',
+        exercises: [
+          { name: 'Warm-up', detail: '', sets: '5 min', color: 'green' },
+          { name: 'AMRAP 25 min :', detail: 'As Many Rounds As Possible', sets: '25 min', color: 'red' },
+          { name: 'Dans chaque round :', detail: '', sets: '', color: 'red' },
+          { name: '• 10 Burpees', detail: '', sets: '', color: 'red' },
+          { name: '• 15 Jump squats', detail: '', sets: '', color: 'red' },
+          { name: '• 20 Mountain climbers', detail: '', sets: '', color: 'red' },
+          { name: '• 10 Push-ups', detail: '', sets: '', color: 'red' },
+          { name: 'Note ton nombre de rounds', detail: 'C\'est ton nouveau niveau de base', sets: '', color: 'orange' },
+          { name: 'Cool-down', detail: '', sets: '5 min', color: 'green' },
+        ],
+        note: '⚡ AMRAP = tu vas au maximum. Note le nombre de rounds complets — compare avec ta S1 pour voir ta progression.'
+      }
+    },
+    {
+      day: "VENDREDI", num: 26,
+      tags: ['muscu','course'],
+      morning: {
+        type: 'MUSCU — DERNIÈRE SÉANCE COMPLÈTE',
+        icon: '🏋️',
+        duration: '70 min',
+        exercises: [
+          { name: 'Circuit hommage S1→S4 :', detail: 'Un exercice de chaque groupe', sets: '', color: 'cyan' },
+          { name: 'Développé couché', detail: '5×8 charge maximale', sets: '5×8', color: 'cyan' },
+          { name: 'Tractions', detail: '5×max', sets: '5×max', color: 'cyan' },
+          { name: 'Squat barre', detail: '5×6 charge maximale', sets: '5×6', color: 'cyan' },
+          { name: 'Développé militaire', detail: '4×8 charge maximale', sets: '4×8', color: 'cyan' },
+          { name: 'Rowing barre', detail: '4×8 charge maximale', sets: '4×8', color: 'cyan' },
+          { name: 'DEADLIFT FINAL', detail: '3 tentatives de record personnel', sets: '3×5', color: 'red' },
+        ],
+        note: '🏆 DERNIÈRE SÉANCE MUSCU DU PROGRAMME. Bats tes records personnels sur chaque exercice clé !'
+      },
+      evening: {
+        type: 'COURSE — 5 KM CHRONO FINAL',
+        icon: '🏃',
+        duration: '35 min',
+        exercises: [
+          { name: '5 KM CHRONO', detail: 'Essaie de battre ton meilleur temps • Objectif : sous 28 min', sets: '5 km', color: 'red' },
+          { name: 'Warm-up 5 min léger', detail: '', sets: '5 min', color: 'green' },
+          { name: 'Récup 5 min post-chrono', detail: 'Marche, respire', sets: '5 min', color: 'green' },
+        ],
+        note: '🏆 5 km chrono final = ton test de condition physique. En S1 tu visais 30 min, maintenant essaie sous 28 !'
+      }
+    },
+    {
+      day: "SAMEDI", num: 27,
+      tags: ['velo','repos'],
+      morning: {
+        type: 'VÉLO — SORTIE DE CÉLÉBRATION',
+        icon: '🚴',
+        duration: '60 min',
+        exercises: [
+          { name: 'Vélo extérieur idéalement', detail: '25 km ou 60 min libre', sets: '60 min', color: 'green' },
+          { name: 'Ou vélo Basic-Fit', detail: 'Programme libre • Profite', sets: '55 min', color: 'orange' },
+        ],
+        note: '🎉 Tu es à J27 ! Apprécie le fait que tu peux faire 60 min de vélo sans te fatiguer. Impensable il y a 4 semaines.'
+      },
+      evening: {
+        type: 'BILAN FINAL + RÉCUPÉRATION',
+        icon: '📊',
+        duration: '30 min',
+        exercises: [
+          { name: 'Pesée finale (à noter dans Suivi)', detail: 'Même conditions : matin à jeun après passage aux toilettes', sets: '', color: 'orange' },
+          { name: 'Photos comparatives', detail: 'Face, profil, dos — compare avec le Jour 1', sets: '', color: 'green' },
+          { name: 'Étirements corps entier', detail: '20 min', sets: '20 min', color: 'purple' },
+        ],
+        note: '📊 BILAN 4 SEMAINES : Poids, tour de taille, photos, performances. Tu as changé plus que tu ne le crois.'
+      }
+    },
+    {
+      day: "DIMANCHE", num: 28,
+      tags: ['repos'],
+      morning: { type: 'REPOS FINAL — FÉLICITATIONS', icon: '🏆', duration: '—',
+        exercises: [{ name: 'Repos total bien mérité', detail: '4 semaines de travail intense terminées', sets: '', color: 'purple' }],
+        note: '🎉 PROGRAMME TERMINÉ ! Tu as accompli 4 semaines de 2 séances/jour. C\'est exceptionnel. Maintenant, continue avec un nouveau cycle.' },
+      evening: { type: 'PLAN MOIS 2', icon: '🚀', duration: '—',
+        exercises: [{ name: 'Programme Mois 2 : recommencer avec +10% sur tout', detail: 'La progression continue', sets: '', color: 'cyan' }],
+        note: '🚀 Pour le mois 2 : reprends ce programme avec +10% sur toutes les charges et +1 série sur tout. Tu vas exploser tes records.' }
+    }
+  ]
+];
+
+// ══════════════════════════════════════════
+// FOOD DATABASE
+// ══════════════════════════════════════════
+
+const FOODS = [
+  // Protéines
+  { name: 'Poulet blanc grillé', kcal: 165, p: 31, g: 0, l: 3.6, f: 0 },
+  { name: 'Blanc d\'œuf', kcal: 52, p: 11, g: 0.7, l: 0.2, f: 0 },
+  { name: 'Œuf entier', kcal: 155, p: 13, g: 1.1, l: 11, f: 0 },
+  { name: 'Thon en boîte (eau)', kcal: 116, p: 26, g: 0, l: 1, f: 0 },
+  { name: 'Saumon', kcal: 208, p: 20, g: 0, l: 13, f: 0 },
+  { name: 'Bœuf haché 5%', kcal: 137, p: 21, g: 0, l: 5, f: 0 },
+  { name: 'Dinde (escalope)', kcal: 135, p: 29, g: 0, l: 1.5, f: 0 },
+  { name: 'Fromage blanc 0%', kcal: 45, p: 8, g: 3.5, l: 0.1, f: 0 },
+  { name: 'Yaourt grec 0%', kcal: 59, p: 10, g: 3.6, l: 0.4, f: 0 },
+  { name: 'Whey protéine (1 dose)', kcal: 120, p: 25, g: 3, l: 1.5, f: 0 },
+  { name: 'Crevettes', kcal: 99, p: 24, g: 0.2, l: 0.3, f: 0 },
+  { name: 'Cabillaud', kcal: 82, p: 18, g: 0, l: 0.7, f: 0 },
+  // Glucides
+  { name: 'Riz basmati cuit', kcal: 130, p: 2.7, g: 28, l: 0.3, f: 0.4 },
+  { name: 'Flocons d\'avoine', kcal: 389, p: 17, g: 66, l: 7, f: 10.6 },
+  { name: 'Patate douce cuite', kcal: 90, p: 2, g: 21, l: 0.1, f: 3.3 },
+  { name: 'Pomme de terre vapeur', kcal: 77, p: 2, g: 17, l: 0.1, f: 2.2 },
+  { name: 'Pain complet', kcal: 247, p: 8, g: 47, l: 3.4, f: 7 },
+  { name: 'Pâtes complètes cuites', kcal: 158, p: 6, g: 31, l: 1.1, f: 3.5 },
+  { name: 'Quinoa cuit', kcal: 120, p: 4.4, g: 21, l: 1.9, f: 2.8 },
+  { name: 'Lentilles cuites', kcal: 116, p: 9, g: 20, l: 0.4, f: 7.9 },
+  { name: 'Pois chiches cuits', kcal: 164, p: 8.9, g: 27, l: 2.6, f: 7.6 },
+  { name: 'Banane', kcal: 89, p: 1.1, g: 23, l: 0.3, f: 2.6 },
+  { name: 'Pomme', kcal: 52, p: 0.3, g: 14, l: 0.2, f: 2.4 },
+  { name: 'Orange', kcal: 47, p: 0.9, g: 12, l: 0.1, f: 2.4 },
+  { name: 'Mangue', kcal: 60, p: 0.8, g: 15, l: 0.4, f: 1.6 },
+  { name: 'Fruits rouges mélange', kcal: 57, p: 1.4, g: 13, l: 0.5, f: 3.5 },
+  // Lipides bons
+  { name: 'Avocat', kcal: 160, p: 2, g: 9, l: 15, f: 7 },
+  { name: 'Huile d\'olive', kcal: 884, p: 0, g: 0, l: 100, f: 0 },
+  { name: 'Amandes', kcal: 579, p: 21, g: 22, l: 50, f: 12.5 },
+  { name: 'Noix', kcal: 654, p: 15, g: 14, l: 65, f: 6.7 },
+  { name: 'Beurre de cacahuète naturel', kcal: 588, p: 25, g: 20, l: 50, f: 6 },
+  // Légumes
+  { name: 'Brocoli cuit', kcal: 35, p: 2.4, g: 7, l: 0.4, f: 2.6 },
+  { name: 'Épinards frais', kcal: 23, p: 2.9, g: 3.6, l: 0.4, f: 2.2 },
+  { name: 'Salade verte', kcal: 15, p: 1.4, g: 2.9, l: 0.2, f: 1.3 },
+  { name: 'Tomate', kcal: 18, p: 0.9, g: 3.9, l: 0.2, f: 1.2 },
+  { name: 'Courgette cuite', kcal: 17, p: 1.2, g: 3.5, l: 0.1, f: 1 },
+  { name: 'Haricots verts cuits', kcal: 31, p: 1.8, g: 7, l: 0.1, f: 3.4 },
+  { name: 'Champignons', kcal: 22, p: 3.1, g: 3.3, l: 0.3, f: 1 },
+  // Produits laitiers
+  { name: 'Lait écrémé (250ml)', kcal: 83, p: 8.5, g: 11, l: 0.5, f: 0 },
+  { name: 'Cottage cheese', kcal: 98, p: 11, g: 3.4, l: 4.3, f: 0 },
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+
+let state = {
+  currentDay: 1,
+  doneDays: [],
+  weights: [],
+  bballSessions: [],
+  nutrition: {
+    log: {
+      'petit-dejeuner': [],
+      'collation-matin': [],
+      'dejeuner': [],
+      'collation-soir': [],
+      'diner': []
+    }
+  },
+  selectedFood: null,
+  pendingMeal: 'petit-dejeuner'
+};
+
+let pendingMeal = 'petit-dejeuner';
+
+// ══════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'programme') renderWeek(1);
+  if (id === 'suivi') renderSuivi();
+  if (id === 'nutrition') renderMealLog();
+  if (id === 'basket') { renderBballSessions(); updateBballStats(); }
+}
+
+// ══════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════
+
+function renderDashboard() {
+  const day = state.currentDay;
+  document.getElementById('current-day-num').textContent = day;
+  document.getElementById('done-days').textContent = state.doneDays.length;
+
+  const pct = Math.round((state.doneDays.length / 30) * 100);
+  document.getElementById('ring-pct').textContent = pct + '%';
+  const circ = 201;
+  const offset = circ - (circ * pct / 100);
+  document.getElementById('ring-progress').style.strokeDashoffset = offset;
+
+  if (state.weights.length > 0) {
+    const latest = state.weights[state.weights.length - 1].val;
+    document.getElementById('current-weight').textContent = latest.toFixed(1);
+  }
+
+  renderToday();
+}
+
+function renderToday() {
+  const card = document.getElementById('today-card');
+  const weekIdx = Math.floor((state.currentDay - 1) / 7);
+  const dayIdx = (state.currentDay - 1) % 7;
+  const wk = WEEKS[Math.min(weekIdx, 3)];
+  const d = wk[Math.min(dayIdx, 6)];
+
+  card.innerHTML = `
+    <div class="today-header">
+      <h3>☀️ AUJOURD'HUI — ${d.day}</h3>
+      <div class="day-badge">J${state.currentDay}</div>
+    </div>
+    <div class="today-sessions">
+      <div class="session-row">
+        <div class="session-time">MATIN</div>
+        <div class="session-icon">${d.morning.icon}</div>
+        <div class="session-info">
+          <div class="name">${d.morning.type.split('—')[0].trim()}</div>
+          <div class="details">${d.morning.type.includes('—') ? d.morning.type.split('—')[1].trim() : ''}</div>
+        </div>
+        <div class="session-duration">${d.morning.duration}</div>
+      </div>
+      <div class="session-row">
+        <div class="session-time">SOIR</div>
+        <div class="session-icon">${d.evening.icon}</div>
+        <div class="session-info">
+          <div class="name">${d.evening.type.split('—')[0].trim()}</div>
+          <div class="details">${d.evening.type.includes('—') ? d.evening.type.split('—')[1].trim() : ''}</div>
+        </div>
+        <div class="session-duration">${d.evening.duration}</div>
+      </div>
+      <button class="btn" style="width:100%; margin-top:4px" onclick="markDayDone()">✅ Marquer comme complété</button>
+    </div>
+  `;
+}
+
+function markDayDone() {
+  if (!state.doneDays.includes(state.currentDay)) {
+    state.doneDays.push(state.currentDay);
+  }
+  if (state.currentDay < 30) state.currentDay++;
+  renderDashboard();
+  renderSuivi();
+}
+
+// ══════════════════════════════════════════
+// PROGRAMME
+// ══════════════════════════════════════════
+
+function showWeek(n, tab) {
+  document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  renderWeek(n);
+}
+
+function renderWeek(n) {
+  const week = WEEKS[n - 1];
+  const container = document.getElementById('week-content');
+  container.innerHTML = '';
+
+  week.forEach((day, idx) => {
+    const tagHtml = day.tags.map(t => `<div class="tag tag-${t}">${t}</div>`).join('');
+
+    const mEx = day.morning.exercises.map(e => `
+      <div class="exercise-item">
+        <div>
+          <div class="ex-name ${e.color}">${e.name}</div>
+          ${e.detail ? `<div class="ex-detail">${e.detail}</div>` : ''}
+        </div>
+        ${e.sets ? `<div class="ex-sets ${e.color}">${e.sets}</div>` : ''}
+      </div>
+    `).join('');
+
+    const eEx = day.evening.exercises.map(e => `
+      <div class="exercise-item">
+        <div>
+          <div class="ex-name ${e.color}">${e.name}</div>
+          ${e.detail ? `<div class="ex-detail">${e.detail}</div>` : ''}
+        </div>
+        ${e.sets ? `<div class="ex-sets ${e.color}">${e.sets}</div>` : ''}
+      </div>
+    `).join('');
+
+    const div = document.createElement('div');
+    div.className = 'day-card';
+    div.innerHTML = `
+      <div class="day-card-header" onclick="toggleDay(this)">
+        <h4>${day.day}</h4>
+        <div class="day-tags">${tagHtml}</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="day-card-body">
+        <div class="seance-block">
+          <h5>${day.morning.icon} MATIN — ${day.morning.duration}</h5>
+          <div style="font-size:12px; font-weight:600; color:var(--cyan); margin-bottom:8px">${day.morning.type}</div>
+          <div class="exercise-list">${mEx}</div>
+          ${day.morning.note ? `<div class="note-box">${day.morning.note}</div>` : ''}
+        </div>
+        <div class="divider"></div>
+        <div class="seance-block">
+          <h5>${day.evening.icon} SOIR — ${day.evening.duration}</h5>
+          <div style="font-size:12px; font-weight:600; color:var(--orange); margin-bottom:8px">${day.evening.type}</div>
+          <div class="exercise-list">${eEx}</div>
+          ${day.evening.note ? `<div class="note-box red">${day.evening.note}</div>` : ''}
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function toggleDay(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+// ══════════════════════════════════════════
+// NUTRITION
+// ══════════════════════════════════════════
+
+const TARGETS = { kcal: 2350, p: 180, g: 230, l: 65, f: 35 };
+const MEAL_NAMES = {
+  'petit-dejeuner': '☀️ Petit-déjeuner',
+  'collation-matin': '🍌 Collation matin',
+  'dejeuner': '🍽️ Déjeuner',
+  'collation-soir': '🥤 Collation soir',
+  'diner': '🌙 Dîner'
+};
+
+let selectedFood = null;
+
+function searchFood(query) {
+  const q = query.toLowerCase().trim();
+  const box = document.getElementById('food-suggestions');
+
+  if (q.length < 2) { box.classList.remove('show'); box.innerHTML = ''; return; }
+
+  const results = FOODS.filter(f => f.name.toLowerCase().includes(q)).slice(0, 8);
+
+  if (results.length === 0) { box.classList.remove('show'); return; }
+
+  box.innerHTML = results.map((f, i) => `
+    <div class="suggestion-item" onclick="selectFood(${FOODS.indexOf(f)})">
+      <span>${f.name}</span>
+      <span class="suggestion-kcal">${f.kcal} kcal/100g • ${f.p}g P</span>
+    </div>
+  `).join('');
+
+  box.classList.add('show');
+}
+
+function selectFood(idx) {
+  selectedFood = FOODS[idx];
+  const qty = parseInt(document.getElementById('food-qty').value) || 100;
+  updateFoodPreview(qty);
+  document.getElementById('food-suggestions').classList.remove('show');
+  document.getElementById('food-search').value = selectedFood.name;
+}
+
+function updateFoodPreview(qty) {
+  if (!selectedFood) return;
+  const factor = qty / 100;
+  const preview = document.getElementById('selected-food-preview');
+  preview.style.display = 'block';
+  document.getElementById('preview-name').textContent = `${selectedFood.name} — ${qty}g`;
+  document.getElementById('preview-details').textContent =
+    `${Math.round(selectedFood.kcal * factor)} kcal • Protéines: ${(selectedFood.p * factor).toFixed(1)}g • Glucides: ${(selectedFood.g * factor).toFixed(1)}g • Lipides: ${(selectedFood.l * factor).toFixed(1)}g • Fibres: ${(selectedFood.f * factor).toFixed(1)}g`;
+}
+
+document.getElementById('food-qty').addEventListener('input', function() {
+  updateFoodPreview(parseInt(this.value) || 100);
+});
+
+function addFoodToLog() {
+  if (!selectedFood) return;
+  const qty = parseInt(document.getElementById('food-qty').value) || 100;
+  const factor = qty / 100;
+  const entry = {
+    name: selectedFood.name,
+    qty,
+    kcal: Math.round(selectedFood.kcal * factor),
+    p: parseFloat((selectedFood.p * factor).toFixed(1)),
+    g: parseFloat((selectedFood.g * factor).toFixed(1)),
+    l: parseFloat((selectedFood.l * factor).toFixed(1)),
+    f: parseFloat((selectedFood.f * factor).toFixed(1)),
+  };
+
+  state.nutrition.log[pendingMeal].push(entry);
+  selectedFood = null;
+  document.getElementById('selected-food-preview').style.display = 'none';
+  document.getElementById('food-search').value = '';
+  document.getElementById('food-qty').value = 100;
+  renderMealLog();
+  updateMacros();
+}
+
+function removeFood(meal, idx) {
+  state.nutrition.log[meal].splice(idx, 1);
+  renderMealLog();
+  updateMacros();
+}
+
+function renderMealLog() {
+  const container = document.getElementById('meal-log');
+  container.innerHTML = '';
+
+  Object.entries(state.nutrition.log).forEach(([mealKey, items]) => {
+    const totalKcal = items.reduce((s, i) => s + i.kcal, 0);
+    const itemsHtml = items.length === 0
+      ? `<div style="padding:10px 12px; font-size:12px; color:var(--text-muted)">Rien ajouté pour ce repas</div>`
+      : items.map((item, idx) => `
+        <div class="meal-item">
+          <div class="meal-item-name">${item.name} (${item.qty}g)</div>
+          <div class="meal-item-macros">${item.kcal} kcal • P:${item.p}g G:${item.g}g L:${item.l}g</div>
+          <button class="delete-btn" onclick="removeFood('${mealKey}', ${idx})">×</button>
+        </div>
+      `).join('');
+
+    container.innerHTML += `
+      <div class="meal-section">
+        <div class="meal-section-header">
+          <h4>${MEAL_NAMES[mealKey]}</h4>
+          <div class="meal-kcal-total">${totalKcal} kcal</div>
+        </div>
+        <div class="meal-items">${itemsHtml}</div>
+      </div>
+    `;
+  });
+}
+
+function updateMacros() {
+  const all = Object.values(state.nutrition.log).flat();
+  const totals = all.reduce((s, i) => ({ kcal: s.kcal + i.kcal, p: s.p + i.p, g: s.g + i.g, l: s.l + i.l, f: s.f + i.f }), { kcal: 0, p: 0, g: 0, l: 0, f: 0 });
+
+  document.getElementById('total-kcal').textContent = totals.kcal;
+  const rem = Math.max(0, TARGETS.kcal - totals.kcal);
+  document.getElementById('remaining-kcal').textContent = rem;
+  document.getElementById('remaining-kcal').style.color = rem > 200 ? 'var(--green)' : rem > 0 ? 'var(--orange)' : 'var(--red)';
+
+  const setPct = (id, bar, val, target) => {
+    const pct = Math.min(100, Math.round(val / target * 100));
+    document.getElementById(id).textContent = `${val.toFixed(0)} / ${target}g`;
+    document.getElementById(bar).style.width = pct + '%';
+  };
+  setPct('val-p', 'bar-p', totals.p, TARGETS.p);
+  setPct('val-g', 'bar-g', totals.g, TARGETS.g);
+  setPct('val-l', 'bar-l', totals.l, TARGETS.l);
+  setPct('val-f', 'bar-f', totals.f, TARGETS.f);
+}
+
+// ══════════════════════════════════════════
+// SUIVI
+// ══════════════════════════════════════════
+
+function renderSuivi() {
+  renderCalendarGrid();
+  renderWeightDisplay();
+  document.getElementById('done-days').textContent = state.doneDays.length;
+  document.getElementById('sessions-done').textContent = state.doneDays.length * 2;
+  if (state.weights.length > 1) {
+    const lost = state.weights[0].val - state.weights[state.weights.length - 1].val;
+    document.getElementById('weight-lost').textContent = Math.max(0, lost).toFixed(1);
+    document.getElementById('current-weight').textContent = state.weights[state.weights.length - 1].val.toFixed(1);
+  }
+}
+
+function renderCalendarGrid() {
+  const grid = document.getElementById('calendar-grid');
+  grid.innerHTML = '';
+  const days = ['L','M','M','J','V','S','D'];
+  for (let i = 1; i <= 30; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'progress-day-dot';
+    if (state.doneDays.includes(i)) dot.classList.add('done');
+    if (i === state.currentDay && !state.doneDays.includes(i)) dot.classList.add('today');
+    dot.innerHTML = `<span style="font-size:8px; font-weight:700">${i}</span><span style="font-size:7px">${days[(i-1)%7]}</span>`;
+    dot.onclick = () => {
+      if (state.doneDays.includes(i)) {
+        state.doneDays = state.doneDays.filter(d => d !== i);
+      } else {
+        state.doneDays.push(i);
+      }
+      renderSuivi();
+      renderDashboard();
+    };
+    grid.appendChild(dot);
+  }
+}
+
+function logWeight() {
+  const val = parseFloat(document.getElementById('weight-input').value);
+  if (isNaN(val) || val < 30 || val > 250) return;
+  const date = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+  state.weights.push({ val, date });
+  document.getElementById('weight-input').value = '';
+  renderWeightDisplay();
+  renderSuivi();
+}
+
+function renderWeightDisplay() {
+  const container = document.getElementById('weight-display');
+  if (state.weights.length === 0) {
+    container.innerHTML = '<div style="font-size:12px; color:var(--text-muted)">Aucune pesée enregistrée. Commence par entrer ton poids initial (90 kg).</div>';
+    return;
+  }
+  container.innerHTML = state.weights.slice().reverse().map((w, idx, arr) => {
+    const prev = arr[idx + 1];
+    let deltaHtml = '';
+    if (prev) {
+      const d = w.val - prev.val;
+      const col = d < 0 ? 'var(--green)' : d > 0 ? 'var(--red)' : 'var(--text-muted)';
+      deltaHtml = `<span class="weight-delta" style="color:${col}">${d > 0 ? '+' : ''}${d.toFixed(1)} kg</span>`;
+    }
+    return `
+      <div class="weight-entry">
+        <span style="color:var(--text-muted); font-size:11px">${w.date}</span>
+        <span class="weight-val cyan">${w.val.toFixed(1)} kg</span>
+        ${deltaHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// BASKETBALL
+// ══════════════════════════════════════════
+
+const BB_TYPES = {
+  entrainement: { label: 'Entraînement club', icon: '🏋️', kcalPerMin: 7 },
+  match: { label: 'Match / Compétition', icon: '🏆', kcalPerMin: 9 },
+  shoot: { label: 'Travail de tir', icon: '🎯', kcalPerMin: 5 },
+  dribble: { label: 'Dribble / Handles', icon: '🔄', kcalPerMin: 5 },
+  physique: { label: 'Physique spécifique', icon: '⚡', kcalPerMin: 8 },
+  '1v1': { label: '1v1 / 2v2 / 3v3', icon: '👊', kcalPerMin: 8 },
+  libre: { label: 'Jeu libre / Pick-up', icon: '🏀', kcalPerMin: 7 },
+};
+
+const BB_INTENSITY = {
+  faible: 0.7,
+  modere: 1.0,
+  elevee: 1.3,
+  max: 1.6,
+};
+
+function addBballSession() {
+  const type = document.getElementById('bb-type').value;
+  const duration = parseInt(document.getElementById('bb-duration').value) || 90;
+  const intensity = document.getElementById('bb-intensity').value;
+  const note = document.getElementById('bb-note').value.trim();
+  const date = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+
+  const t = BB_TYPES[type];
+  const kcal = Math.round(duration * t.kcalPerMin * BB_INTENSITY[intensity]);
+
+  state.bballSessions.push({ type, duration, intensity, note, date, kcal, label: t.label, icon: t.icon });
+
+  document.getElementById('bb-note').value = '';
+  renderBballSessions();
+  updateBballStats();
+}
+
+function removeBballSession(idx) {
+  state.bballSessions.splice(idx, 1);
+  renderBballSessions();
+  updateBballStats();
+}
+
+function renderBballSessions() {
+  const list = document.getElementById('bb-session-list');
+  if (state.bballSessions.length === 0) {
+    list.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:12px; text-align:center">Aucune séance enregistrée.<br>Ajoute ta première séance ci-dessus.</div>';
+    return;
+  }
+  list.innerHTML = state.bballSessions.map((s, i) => `
+    <div class="custom-session-item">
+      <div class="cs-icon">${s.icon}</div>
+      <div class="cs-info">
+        <div class="cs-name">${s.label}</div>
+        <div class="cs-detail">${s.date}${s.note ? ' • ' + s.note : ''} • <span style="color:#FFB400">${s.intensity}</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px">
+        <div class="cs-dur">${s.duration}<span style="font-size:11px; color:var(--text-muted)">min</span></div>
+        <div class="kcal-badge">~${s.kcal} kcal</div>
+      </div>
+      <button class="delete-btn" onclick="removeBballSession(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+function updateBballStats() {
+  const totalMin = state.bballSessions.reduce((s, b) => s + b.duration, 0);
+  const totalKcal = state.bballSessions.reduce((s, b) => s + b.kcal, 0);
+  document.getElementById('bb-sessions-count').textContent = state.bballSessions.length;
+  document.getElementById('bb-total-min').textContent = totalMin;
+  document.getElementById('bb-total-kcal').textContent = totalKcal;
+}
+
+function toggleBball(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+function logShooting() {
+  const made = parseInt(document.getElementById('shots-in').value);
+  const total = parseInt(document.getElementById('shots-total').value);
+  if (isNaN(made) || isNaN(total) || total === 0) return;
+  const pct = Math.round((made / total) * 100);
+  const date = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+  state.shootingLog = state.shootingLog || [];
+  state.shootingLog.push({ made, total, pct, date });
+  document.getElementById('shots-in').value = '';
+  document.getElementById('shots-total').value = '';
+  renderShootingLog();
+}
+
+function renderShootingLog() {
+  const log = document.getElementById('shooting-log');
+  if (!log || !state.shootingLog || state.shootingLog.length === 0) return;
+  log.innerHTML = state.shootingLog.slice().reverse().map(s => {
+    const col = s.pct >= 40 ? 'var(--green)' : s.pct >= 30 ? 'var(--orange)' : 'var(--red)';
+    return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; background:var(--surface2); border-radius:6px; font-size:12px;">
+      <span style="color:var(--text-muted)">${s.date}</span>
+      <span>${s.made}/${s.total} à 3pts</span>
+      <span style="font-family:var(--bebas); font-size:18px; color:${col}">${s.pct}%</span>
+    </div>`;
+  }).join('');
+}
+
+function saveBBNote() {
+  const text = document.getElementById('bb-journal').value.trim();
+  if (!text) return;
+  const date = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+  state.bbNotes = state.bbNotes || [];
+  state.bbNotes.push({ text, date });
+  document.getElementById('bb-journal').value = '';
+  renderBBNotes();
+}
+
+function renderBBNotes() {
+  const log = document.getElementById('bb-notes-log');
+  if (!log || !state.bbNotes || state.bbNotes.length === 0) return;
+  log.innerHTML = state.bbNotes.slice().reverse().map(n =>
+    `<div style="background:var(--surface2); border-radius:6px; padding:8px 12px; font-size:11px; color:var(--text-dim); border-left:2px solid #FFB400;">
+      <span style="color:#FFB400; font-weight:700; display:block; margin-bottom:3px">${n.date}</span>
+      ${n.text}
+    </div>`
+  ).join('');
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+
+renderDashboard();
+renderMealLog();
+renderCalendarGrid();
+</script>
+</body>
+</html>
